@@ -196,5 +196,3 @@ checklist-m8
 checklist-de-toda-figura-publicada
 exercício-2
 discussao-m8
-extended
-o-que-não-muda-entre-as-duas

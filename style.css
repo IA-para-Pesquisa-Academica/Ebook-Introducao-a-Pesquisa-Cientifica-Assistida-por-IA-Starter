@@ -17,6 +17,9 @@
   --legenda:     #56606E;
   --borda:       #D8DEE6;
   --fantasma:    #B9C3CF;
+  --cartao-bg:   #FFFFFF;  /* chips da barra lateral */
+  --pre-bg:      #FFFFFF;  /* bloco de código dentro de uma caixa */
+  --sobre-acento:#FFFFFF;  /* texto sobre --secundaria */
 }
 
 body, .book .book-body .page-wrapper .page-inner section.normal {
@@ -145,7 +148,7 @@ div.protocolo > :last-child,
 div.prompt > :last-child,
 div.auditoria > :last-child { margin-bottom: 0; }
 
-div.prompt pre { background: #FFFFFF; border-left-color: var(--prompt); }
+div.prompt pre { background: var(--pre-bg); border-left-color: var(--prompt); }
 
 /* ---------- Nota lateral ---------- */
 /* Digressão que o leitor pode pular sem perder o fio. Sem fundo e sem
@@ -268,7 +271,7 @@ hr { border: none; border-top: 1px solid var(--borda); margin: 2.4rem 0; }
   margin-bottom: .35rem;
   border: 1px solid var(--borda);
   border-radius: 6px;
-  background: #fff;
+  background: var(--cartao-bg);
   color: var(--texto);
   text-decoration: none;
   line-height: 1.25;
@@ -281,12 +284,12 @@ hr { border: none; border-top: 1px solid var(--borda); margin: 2.4rem 0; }
 .book .book-summary ul.summary li.links-livro-item a.link-livro.destaque {
   background: var(--secundaria);
   border-color: var(--secundaria);
-  color: #fff;
+  color: var(--sobre-acento);
 }
 .book .book-summary ul.summary li.links-livro-item a.link-livro.destaque:hover {
   background: var(--primaria);
   border-color: var(--primaria);
-  color: #fff;
+  color: var(--sobre-acento);
 }
 /* O prefixo longo não é exagero: o tema gitbook traz
    `.book .book-summary ul.summary li span { display: block }`, com
@@ -328,7 +331,7 @@ hr { border: none; border-top: 1px solid var(--borda); margin: 2.4rem 0; }
   height: 38px;
   border: 1px solid var(--borda);
   border-radius: 6px;
-  background: #fff;
+  background: var(--cartao-bg);
   color: var(--legenda);
 }
 .book .book-summary ul.summary li.links-livro-item .links-redes a:hover {
@@ -378,12 +381,12 @@ section.normal > div.section > .capa-inicial { order: -1; }
 .book .book-summary ul.summary li.links-livro-item a.em-breve:hover {
   border-color: var(--borda);
   color: var(--texto);
-  background: #fff;
+  background: var(--cartao-bg);
 }
 .book .book-summary ul.summary li.links-livro-item a.link-livro.destaque.em-breve:hover {
   background: var(--secundaria);
   border-color: var(--secundaria);
-  color: #fff;
+  color: var(--sobre-acento);
 }
 .book .book-summary ul.summary li.links-livro-item .links-redes a.em-breve {
   position: relative;
@@ -398,3 +401,47 @@ section.normal > div.section > .capa-inicial { order: -1; }
   border-radius: 50%;
   background: var(--legenda);
 }
+
+
+/* ---------- Modo noturno ---------- */
+/* O gitbook tem o tema (color-theme-2) e o botão que o liga está em
+   scripts/ajusta_gitbook.py. O que ele NÃO tem é o que fazer com as caixas
+   deste livro: protocolo, prompt e auditoria têm fundo próprio, declarado
+   acima em claro, e num fundo #1c1f2b elas acendiam como lanterna — era o
+   problema relatado.
+
+   A correção é redefinir as VARIÁVEIS dentro do tema, e não reescrever cada
+   caixa: as regras acima já leem todas de var(), então uma declaração aqui
+   conserta as três caixas, o <pre>, a tabela, os chips da barra e o que vier
+   depois. Uma caixa nova herda o tema de graça; uma cor cravada, não — por
+   isso os #fff que havia viraram --cartao-bg e --pre-bg.
+
+   Os valores conversam com a paleta do próprio gitbook (fundo #1c1f2b,
+   texto #bdcadb, barra #2d3143) em vez de inventar uma terceira. No escuro a
+   diferença entre caixa e página é de poucos pontos de luminância de
+   propósito: o que separa é a régua de topo, que fica saturada. Caixa muito
+   mais clara que a página é exatamente o defeito que se está corrigindo. */
+.book.color-theme-2 {
+  --primaria:    #E8EEF6;
+  --secundaria:  #6FB6D8;
+  --acento-claro:#2D3143;
+  --alerta:      #E09A4E;
+  --alerta-bg:   #2A2621;
+  --protocolo:   #74A8DA;
+  --protocolo-bg:#1F2634;
+  --prompt:      #9FB2C8;
+  --prompt-bg:   #232735;
+  --neutro-bg:   #222634;
+  --texto:       #BDCADB;
+  --legenda:     #94A1B4;
+  --borda:       #373B4E;
+  --fantasma:    #4B5469;
+  --cartao-bg:   #2A2E3E;
+  --pre-bg:      #191C27;
+  --sobre-acento:#10151F;
+}
+
+/* <code> solto: o gitbook já o pinta no tema 2, e a regra dele é mais
+   específica que a nossa. Igualar evita dois cinzas diferentes na mesma
+   linha. */
+.book.color-theme-2 code:not(pre code) { color: #9DBED8; }
