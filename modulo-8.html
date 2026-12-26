@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xml:lang="pt-BR">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Módulo 4 Figuras Científicas Assistidas por IA | Introdução à Pesquisa Científica Assistida por IA — Starter</title>
+  <meta name="description" content="Um curso em forma de livro sobre uso auditável de modelos de linguagem em pesquisa experimental: engenharia de processo, reprodutibilidade e auditoria científica. Serve de base para treinamentos e disciplinas sobre uso responsável de IA no contexto acadêmico." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Módulo 4 Figuras Científicas Assistidas por IA | Introdução à Pesquisa Científica Assistida por IA — Starter" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Um curso em forma de livro sobre uso auditável de modelos de linguagem em pesquisa experimental: engenharia de processo, reprodutibilidade e auditoria científica. Serve de base para treinamentos e disciplinas sobre uso responsável de IA no contexto acadêmico." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Módulo 4 Figuras Científicas Assistidas por IA | Introdução à Pesquisa Científica Assistida por IA — Starter" />
+  
+  <meta name="twitter:description" content="Um curso em forma de livro sobre uso auditável de modelos de linguagem em pesquisa experimental: engenharia de processo, reprodutibilidade e auditoria científica. Serve de base para treinamentos e disciplinas sobre uso responsável de IA no contexto acadêmico." />
+  
+
+<meta name="author" content="Frederico Schmitt Kremer" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="modulo-4.html"/>
+<link rel="next" href="extended.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="libs/fuse/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="alternate icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="favicon-180.png">
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Introdução à Pesquisa Científica Assistida por IA — Starter</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Prefácio</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#como-este-livro-est%C3%A1-organizado"><i class="fa fa-check"></i>Como este livro está organizado</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#reprodutibilidade-deste-livro"><i class="fa fa-check"></i>Reprodutibilidade deste livro</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#verifica%C3%A7%C3%A3o-de-refer%C3%AAncias"><i class="fa fa-check"></i>Verificação de referências</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#declara%C3%A7%C3%A3o-de-uso-de-intelig%C3%AAncia-artificial"><i class="fa fa-check"></i>Declaração de uso de inteligência artificial</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#aviso-de-escopo"><i class="fa fa-check"></i>Aviso de escopo</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="modulo-1.html"><a href="modulo-1.html"><i class="fa fa-check"></i><b>1</b> Fundamentos de LLMs Aplicados à Bancada e Engenharia de Prompt</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="modulo-1.html"><a href="modulo-1.html#objetivos-m1"><i class="fa fa-check"></i><b>1.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="1.2" data-path="modulo-1.html"><a href="modulo-1.html#historia-m1"><i class="fa fa-check"></i><b>1.2</b> De onde isso veio: uma história curta, e por que ela importa</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="modulo-1.html"><a href="modulo-1.html#o-que-e-ia-m1"><i class="fa fa-check"></i><b>1.2.1</b> O que “inteligência artificial” quer dizer</a></li>
+<li class="chapter" data-level="1.2.2" data-path="modulo-1.html"><a href="modulo-1.html#escopo-ia-m1"><i class="fa fa-check"></i><b>1.2.2</b> O aviso de escopo que a Figura @ref(fig:fig-robo-m1) exige</a></li>
+<li class="chapter" data-level="1.2.3" data-path="modulo-1.html"><a href="modulo-1.html#inteligencia-m1"><i class="fa fa-check"></i><b>1.2.3</b> O que “inteligência” quer dizer, antes de “artificial”</a></li>
+<li class="chapter" data-level="1.2.4" data-path="modulo-1.html"><a href="modulo-1.html#paradigmas-m1"><i class="fa fa-check"></i><b>1.2.4</b> Dois paradigmas: a regra escrita e o padrão estimado</a></li>
+<li class="chapter" data-level="1.2.5" data-path="modulo-1.html"><a href="modulo-1.html#shannon-m1"><i class="fa fa-check"></i><b>1.2.5</b> 1948: a conta que liga prever a comprimir</a></li>
+<li class="chapter" data-level="1.2.6" data-path="modulo-1.html"><a href="modulo-1.html#hmm-m1"><i class="fa fa-check"></i><b>1.2.6</b> O modelo oculto de Markov, que você provavelmente já usou</a></li>
+<li class="chapter" data-level="1.2.7" data-path="modulo-1.html"><a href="modulo-1.html#ml-classico-m1"><i class="fa fa-check"></i><b>1.2.7</b> O aprendizado de máquina que dominou os anos 1990 e 2000</a></li>
+<li class="chapter" data-level="1.2.8" data-path="modulo-1.html"><a href="modulo-1.html#primeiro-inverno-m1"><i class="fa fa-check"></i><b>1.2.8</b> 1943 a 1969: o neurônio artificial e o primeiro inverno</a></li>
+<li class="chapter" data-level="1.2.9" data-path="modulo-1.html"><a href="modulo-1.html#retropropagacao-m1"><i class="fa fa-check"></i><b>1.2.9</b> 1986: retropropagação, e o problema que ainda não era de algoritmo</a></li>
+<li class="chapter" data-level="1.2.10" data-path="modulo-1.html"><a href="modulo-1.html#tres-ingredientes-m1"><i class="fa fa-check"></i><b>1.2.10</b> 2006 a 2012: três coisas que chegaram juntas</a></li>
+<li class="chapter" data-level="1.2.11" data-path="modulo-1.html"><a href="modulo-1.html#pessoas-m1"><i class="fa fa-check"></i><b>1.2.11</b> As pessoas: Hinton, LeCun e Bengio</a></li>
+<li class="chapter" data-level="1.2.12" data-path="modulo-1.html"><a href="modulo-1.html#para-linguagem-m1"><i class="fa fa-check"></i><b>1.2.12</b> De imagem para linguagem</a></li>
+<li class="chapter" data-level="1.2.13" data-path="modulo-1.html"><a href="modulo-1.html#alphafold-m1"><i class="fa fa-check"></i><b>1.2.13</b> Um contraponto da sua área: AlphaFold</a></li>
+<li class="chapter" data-level="1.2.14" data-path="modulo-1.html"><a href="modulo-1.html#linha-tempo-m1"><i class="fa fa-check"></i><b>1.2.14</b> Linha do tempo</a></li>
+<li class="chapter" data-level="1.2.15" data-path="modulo-1.html"><a href="modulo-1.html#historia-sintese-m1"><i class="fa fa-check"></i><b>1.2.15</b> O que a história explica sobre o que você vai observar</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="modulo-1.html"><a href="modulo-1.html#vocabulario-m1"><i class="fa fa-check"></i><b>1.3</b> O vocabulário mínimo: cinco palavras que não são sinônimos</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="modulo-1.html"><a href="modulo-1.html#llm-m1"><i class="fa fa-check"></i><b>1.3.1</b> Modelo de linguagem</a></li>
+<li class="chapter" data-level="1.3.2" data-path="modulo-1.html"><a href="modulo-1.html#agente-m1"><i class="fa fa-check"></i><b>1.3.2</b> Agente</a></li>
+<li class="chapter" data-level="1.3.3" data-path="modulo-1.html"><a href="modulo-1.html#rag-m1"><i class="fa fa-check"></i><b>1.3.3</b> RAG: busca antes de responder</a></li>
+<li class="chapter" data-level="1.3.4" data-path="modulo-1.html"><a href="modulo-1.html#tipos-memoria-m1"><i class="fa fa-check"></i><b>1.3.4</b> Memória: três coisas com o mesmo nome</a></li>
+<li class="chapter" data-level="1.3.5" data-path="modulo-1.html"><a href="modulo-1.html#mcp-m1"><i class="fa fa-check"></i><b>1.3.5</b> MCP: por onde os dados saem</a></li>
+<li class="chapter" data-level="1.3.6" data-path="modulo-1.html"><a href="modulo-1.html#vocabulario-sintese-m1"><i class="fa fa-check"></i><b>1.3.6</b> O que isso muda na prática</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="modulo-1.html"><a href="modulo-1.html#percurso-m1"><i class="fa fa-check"></i><b>1.4</b> O percurso entre o prompt e a resposta</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="modulo-1.html"><a href="modulo-1.html#tokenizacao-m1"><i class="fa fa-check"></i><b>1.4.1</b> Tokenização e a cegueira posicional a caracteres</a></li>
+<li class="chapter" data-level="1.4.2" data-path="modulo-1.html"><a href="modulo-1.html#contexto-m1"><i class="fa fa-check"></i><b>1.4.2</b> Janela de contexto e degradação posicional</a></li>
+<li class="chapter" data-level="1.4.3" data-path="modulo-1.html"><a href="modulo-1.html#amostragem-m1"><i class="fa fa-check"></i><b>1.4.3</b> Amostragem: temperatura e truncamento de cauda</a></li>
+<li class="chapter" data-level="1.4.4" data-path="modulo-1.html"><a href="modulo-1.html#autorregressivo-m1"><i class="fa fa-check"></i><b>1.4.4</b> Geração autorregressiva: uma palavra por vez, sem volta</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="modulo-1.html"><a href="modulo-1.html#raciocinio-m1"><i class="fa fa-check"></i><b>1.5</b> Estratégias de raciocínio</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="modulo-1.html"><a href="modulo-1.html#cot-m1"><i class="fa fa-check"></i><b>1.5.1</b> Cadeia de pensamento</a></li>
+<li class="chapter" data-level="1.5.2" data-path="modulo-1.html"><a href="modulo-1.html#autoconsistencia-m1"><i class="fa fa-check"></i><b>1.5.2</b> Autoconsistência</a></li>
+<li class="chapter" data-level="1.5.3" data-path="modulo-1.html"><a href="modulo-1.html#react-m1"><i class="fa fa-check"></i><b>1.5.3</b> Raciocínio com ação</a></li>
+<li class="chapter" data-level="1.5.4" data-path="modulo-1.html"><a href="modulo-1.html#tot-m1"><i class="fa fa-check"></i><b>1.5.4</b> Árvore de pensamentos</a></li>
+<li class="chapter" data-level="1.5.5" data-path="modulo-1.html"><a href="modulo-1.html#raciocinio-produto-m1"><i class="fa fa-check"></i><b>1.5.5</b> Raciocínio estendido como produto</a></li>
+<li class="chapter" data-level="1.5.6" data-path="modulo-1.html"><a href="modulo-1.html#fidelidade-m1"><i class="fa fa-check"></i><b>1.5.6</b> A ressalva que vale mais do que todas as estratégias</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="modulo-1.html"><a href="modulo-1.html#eficiencia-m1"><i class="fa fa-check"></i><b>1.6</b> Por que dois modelos com o mesmo nome não se comportam igual</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="modulo-1.html"><a href="modulo-1.html#destilacao-m1"><i class="fa fa-check"></i><b>1.6.1</b> Destilação</a></li>
+<li class="chapter" data-level="1.6.2" data-path="modulo-1.html"><a href="modulo-1.html#moe-m1"><i class="fa fa-check"></i><b>1.6.2</b> Mistura de especialistas</a></li>
+<li class="chapter" data-level="1.6.3" data-path="modulo-1.html"><a href="modulo-1.html#quantizacao-m1"><i class="fa fa-check"></i><b>1.6.3</b> Quantização</a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="modulo-1.html"><a href="modulo-1.html#memoria-m1"><i class="fa fa-check"></i><b>1.7</b> Memória paramétrica e evidência recuperada</a></li>
+<li class="chapter" data-level="1.8" data-path="modulo-1.html"><a href="modulo-1.html#classes-m1"><i class="fa fa-check"></i><b>1.8</b> Três classes de verificação</a></li>
+<li class="chapter" data-level="1.9" data-path="modulo-1.html"><a href="modulo-1.html#falhas-m1"><i class="fa fa-check"></i><b>1.9</b> Quatro modos de falha</a>
+<ul>
+<li class="chapter" data-level="1.9.1" data-path="modulo-1.html"><a href="modulo-1.html#alucinacao-m1"><i class="fa fa-check"></i><b>1.9.1</b> Alucinação</a></li>
+<li class="chapter" data-level="1.9.2" data-path="modulo-1.html"><a href="modulo-1.html#bajulacao-m1"><i class="fa fa-check"></i><b>1.9.2</b> Bajulação (<em>sycophancy</em>)</a></li>
+<li class="chapter" data-level="1.9.3" data-path="modulo-1.html"><a href="modulo-1.html#aritmetico-m1"><i class="fa fa-check"></i><b>1.9.3</b> Erro aritmético silencioso</a></li>
+<li class="chapter" data-level="1.9.4" data-path="modulo-1.html"><a href="modulo-1.html#viesliteratura-m1"><i class="fa fa-check"></i><b>1.9.4</b> Viés de literatura</a></li>
+</ul></li>
+<li class="chapter" data-level="1.10" data-path="modulo-1.html"><a href="modulo-1.html#bajulacao-detalhe-m1"><i class="fa fa-check"></i><b>1.10</b> Bajulação: mecanismo, sinais e contramedidas</a>
+<ul>
+<li class="chapter" data-level="1.10.1" data-path="modulo-1.html"><a href="modulo-1.html#mecanismo-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.1</b> Por que o modelo tende a concordar</a></li>
+<li class="chapter" data-level="1.10.2" data-path="modulo-1.html"><a href="modulo-1.html#sinais-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.2</b> Sete sinais de bajulação em saída técnica</a></li>
+<li class="chapter" data-level="1.10.3" data-path="modulo-1.html"><a href="modulo-1.html#contramedidas-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.3</b> Cinco contramedidas, com o que cada uma mede</a></li>
+<li class="chapter" data-level="1.10.4" data-path="modulo-1.html"><a href="modulo-1.html#limites-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.4</b> O que as contramedidas não resolvem</a></li>
+</ul></li>
+<li class="chapter" data-level="1.11" data-path="modulo-1.html"><a href="modulo-1.html#prompt-m1"><i class="fa fa-check"></i><b>1.11</b> Anatomia de um prompt de bancada</a></li>
+<li class="chapter" data-level="1.12" data-path="modulo-1.html"><a href="modulo-1.html#ddct-m1"><i class="fa fa-check"></i><b>1.12</b> Estudo de caso: quantificação relativa por RT-qPCR</a>
+<ul>
+<li class="chapter" data-level="1.12.1" data-path="modulo-1.html"><a href="modulo-1.html#replicatas-m1"><i class="fa fa-check"></i><b>1.12.1</b> Replicata biológica e replicata técnica</a></li>
+<li class="chapter" data-level="1.12.2" data-path="modulo-1.html"><a href="modulo-1.html#livak-m1"><i class="fa fa-check"></i><b>1.12.2</b> O método <span class="math inline">\(2^{-\Delta\Delta C_t}\)</span> e sua premissa</a></li>
+<li class="chapter" data-level="1.12.3" data-path="modulo-1.html"><a href="modulo-1.html#armadilha-ddct-m1"><i class="fa fa-check"></i><b>1.12.3</b> A armadilha embutida no prompt</a></li>
+</ul></li>
+<li class="chapter" data-level="1.13" data-path="modulo-1.html"><a href="modulo-1.html#estequiometria-m1"><i class="fa fa-check"></i><b>1.13</b> Estudo de caso: estequiometria de uma placa de dose-resposta</a></li>
+<li class="chapter" data-level="1.14" data-path="modulo-1.html"><a href="modulo-1.html#figuras-m1"><i class="fa fa-check"></i><b>1.14</b> Integridade visual e estatística: antes e depois</a></li>
+<li class="chapter" data-level="1.15" data-path="modulo-1.html"><a href="modulo-1.html#caderno-m1"><i class="fa fa-check"></i><b>1.15</b> O caderno de prompts</a>
+<ul>
+<li class="chapter" data-level="1.15.1" data-path="modulo-1.html"><a href="modulo-1.html#grade-m1"><i class="fa fa-check"></i><b>1.15.1</b> Grade de comparação entre plataformas</a></li>
+</ul></li>
+<li class="chapter" data-level="1.16" data-path="modulo-1.html"><a href="modulo-1.html#lembrar-m1"><i class="fa fa-check"></i><b>1.16</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="1.17" data-path="modulo-1.html"><a href="modulo-1.html#checklist-m1"><i class="fa fa-check"></i><b>1.17</b> Checklist de verificação e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="1.17.1" data-path="modulo-1.html"><a href="modulo-1.html#checklist-aplic%C3%A1vel-a-qualquer-sa%C3%ADda-de-qualquer-modelo"><i class="fa fa-check"></i><b>1.17.1</b> Checklist aplicável a qualquer saída de qualquer modelo</a></li>
+<li class="chapter" data-level="1.17.2" data-path="modulo-1.html"><a href="modulo-1.html#exerc%C3%ADcio-e-crit%C3%A9rios-de-aprova%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>1.17.2</b> Exercício e critérios de aprovação</a></li>
+</ul></li>
+<li class="chapter" data-level="1.18" data-path="modulo-1.html"><a href="modulo-1.html#discussao-m1"><i class="fa fa-check"></i><b>1.18</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="modulo-2.html"><a href="modulo-2.html"><i class="fa fa-check"></i><b>2</b> Busca Bibliográfica, Revisão Sistemática Assistida por IA e Patentes</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="modulo-2.html"><a href="modulo-2.html#objetivos-m2"><i class="fa fa-check"></i><b>2.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="2.2" data-path="modulo-2.html"><a href="modulo-2.html#custo-m2"><i class="fa fa-check"></i><b>2.2</b> Por que esta é a etapa em que a IA erra mais caro</a></li>
+<li class="chapter" data-level="2.3" data-path="modulo-2.html"><a href="modulo-2.html#pergunta-m2"><i class="fa fa-check"></i><b>2.3</b> A pergunta antes da busca</a></li>
+<li class="chapter" data-level="2.4" data-path="modulo-2.html"><a href="modulo-2.html#string-m2"><i class="fa fa-check"></i><b>2.4</b> A string booleana é um artefato versionado</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="modulo-2.html"><a href="modulo-2.html#vocabulario-m2"><i class="fa fa-check"></i><b>2.4.1</b> Vocabulário controlado e texto livre</a></li>
+<li class="chapter" data-level="2.4.2" data-path="modulo-2.html"><a href="modulo-2.html#precedencia-m2"><i class="fa fa-check"></i><b>2.4.2</b> O erro de precedência, que não dá erro</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="modulo-2.html"><a href="modulo-2.html#bases-m2"><i class="fa fa-check"></i><b>2.5</b> Mais de uma base, e o log que torna isso auditável</a></li>
+<li class="chapter" data-level="2.6" data-path="modulo-2.html"><a href="modulo-2.html#dedup-m2"><i class="fa fa-check"></i><b>2.6</b> Deduplicação: onde a contagem começa a escorregar</a></li>
+<li class="chapter" data-level="2.7" data-path="modulo-2.html"><a href="modulo-2.html#prisma-m2"><i class="fa fa-check"></i><b>2.7</b> O fluxo PRISMA 2020: contagens que precisam fechar</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="modulo-2.html"><a href="modulo-2.html#nao-fecha-m2"><i class="fa fa-check"></i><b>2.7.1</b> Quando as contagens não fecham</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="modulo-2.html"><a href="modulo-2.html#kappa-m2"><i class="fa fa-check"></i><b>2.8</b> Concordância entre revisores: por que a porcentagem engana</a></li>
+<li class="chapter" data-level="2.9" data-path="modulo-2.html"><a href="modulo-2.html#triagem-m2"><i class="fa fa-check"></i><b>2.9</b> Triagem assistida: o que o aprendizado de máquina garante</a></li>
+<li class="chapter" data-level="2.10" data-path="modulo-2.html"><a href="modulo-2.html#extracao-m2"><i class="fa fa-check"></i><b>2.10</b> Extração com citação literal obrigatória</a></li>
+<li class="chapter" data-level="2.11" data-path="modulo-2.html"><a href="modulo-2.html#patentes-m2"><i class="fa fa-check"></i><b>2.11</b> Patentes: o que o pesquisador de bancada precisa saber</a></li>
+<li class="chapter" data-level="2.12" data-path="modulo-2.html"><a href="modulo-2.html#alucinacao-m2"><i class="fa fa-check"></i><b>2.12</b> O protocolo de três etapas para toda referência</a></li>
+<li class="chapter" data-level="2.13" data-path="modulo-2.html"><a href="modulo-2.html#lembrar-m2"><i class="fa fa-check"></i><b>2.13</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="2.14" data-path="modulo-2.html"><a href="modulo-2.html#checklist-m2"><i class="fa fa-check"></i><b>2.14</b> Checklist e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="2.14.1" data-path="modulo-2.html"><a href="modulo-2.html#checklist-da-busca"><i class="fa fa-check"></i><b>2.14.1</b> Checklist da busca</a></li>
+<li class="chapter" data-level="2.14.2" data-path="modulo-2.html"><a href="modulo-2.html#exerc%C3%ADcio"><i class="fa fa-check"></i><b>2.14.2</b> Exercício</a></li>
+</ul></li>
+<li class="chapter" data-level="2.15" data-path="modulo-2.html"><a href="modulo-2.html#discussao-m2"><i class="fa fa-check"></i><b>2.15</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="modulo-4.html"><a href="modulo-4.html"><i class="fa fa-check"></i><b>3</b> Automação de Cálculos e Análise de Dados de Bancada</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="modulo-4.html"><a href="modulo-4.html#objetivos-m4"><i class="fa fa-check"></i><b>3.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="3.2" data-path="modulo-4.html"><a href="modulo-4.html#regra-m4"><i class="fa fa-check"></i><b>3.2</b> A regra que organiza o módulo</a></li>
+<li class="chapter" data-level="3.3" data-path="modulo-4.html"><a href="modulo-4.html#unidades-m4"><i class="fa fa-check"></i><b>3.3</b> Unidades e diluições: a conferência que o código faz por você</a></li>
+<li class="chapter" data-level="3.4" data-path="modulo-4.html"><a href="modulo-4.html#curva-m4"><i class="fa fa-check"></i><b>3.4</b> Curva padrão: o número que o software devolve sem reclamar</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="modulo-4.html"><a href="modulo-4.html#interpolacao-m4"><i class="fa fa-check"></i><b>3.4.1</b> A interpolação, e a armadilha</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="modulo-4.html"><a href="modulo-4.html#lognormal-m4"><i class="fa fa-check"></i><b>3.5</b> Dados log-normais e valores censurados</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="modulo-4.html"><a href="modulo-4.html#censura-m4"><i class="fa fa-check"></i><b>3.5.1</b> Os dois títulos no limite</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="modulo-4.html"><a href="modulo-4.html#script-m4"><i class="fa fa-check"></i><b>3.6</b> O script como artefato do projeto</a></li>
+<li class="chapter" data-level="3.7" data-path="modulo-4.html"><a href="modulo-4.html#lembrar-m4"><i class="fa fa-check"></i><b>3.7</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="3.8" data-path="modulo-4.html"><a href="modulo-4.html#checklist-m4"><i class="fa fa-check"></i><b>3.8</b> Checklist e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="3.8.1" data-path="modulo-4.html"><a href="modulo-4.html#checklist-de-um-c%C3%A1lculo-de-bancada"><i class="fa fa-check"></i><b>3.8.1</b> Checklist de um cálculo de bancada</a></li>
+<li class="chapter" data-level="3.8.2" data-path="modulo-4.html"><a href="modulo-4.html#exerc%C3%ADcio-1"><i class="fa fa-check"></i><b>3.8.2</b> Exercício</a></li>
+</ul></li>
+<li class="chapter" data-level="3.9" data-path="modulo-4.html"><a href="modulo-4.html#discussao-m4"><i class="fa fa-check"></i><b>3.9</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modulo-8.html"><a href="modulo-8.html"><i class="fa fa-check"></i><b>4</b> Figuras Científicas Assistidas por IA</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modulo-8.html"><a href="modulo-8.html#objetivos-m8"><i class="fa fa-check"></i><b>4.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="4.2" data-path="modulo-8.html"><a href="modulo-8.html#frontiers-m8"><i class="fa fa-check"></i><b>4.2</b> O caso que fixou a questão</a></li>
+<li class="chapter" data-level="4.3" data-path="modulo-8.html"><a href="modulo-8.html#pixels-codigo-m8"><i class="fa fa-check"></i><b>4.3</b> A distinção que organiza o módulo</a></li>
+<li class="chapter" data-level="4.4" data-path="modulo-8.html"><a href="modulo-8.html#alucinacao-figura-m8"><i class="fa fa-check"></i><b>4.4</b> Os quatro modos de alucinação em figura</a></li>
+<li class="chapter" data-level="4.5" data-path="modulo-8.html"><a href="modulo-8.html#legibilidade-m8"><i class="fa fa-check"></i><b>4.5</b> Legibilidade é um número, não uma impressão</a></li>
+<li class="chapter" data-level="4.6" data-path="modulo-8.html"><a href="modulo-8.html#barras-pontos-m8"><i class="fa fa-check"></i><b>4.6</b> O gráfico é um argumento: barras contra pontos</a></li>
+<li class="chapter" data-level="4.7" data-path="modulo-8.html"><a href="modulo-8.html#ferramentas-m8"><i class="fa fa-check"></i><b>4.7</b> Ferramentas de gráfico: o que muda e o que não muda</a></li>
+<li class="chapter" data-level="4.8" data-path="modulo-8.html"><a href="modulo-8.html#vetorial-m8"><i class="fa fa-check"></i><b>4.8</b> Esquemas e diagramas: peça o código vetorial</a></li>
+<li class="chapter" data-level="4.9" data-path="modulo-8.html"><a href="modulo-8.html#biorender-m8"><i class="fa fa-check"></i><b>4.9</b> Alternativas abertas ao BioRender</a></li>
+<li class="chapter" data-level="4.10" data-path="modulo-8.html"><a href="modulo-8.html#pixels-ok-m8"><i class="fa fa-check"></i><b>4.10</b> Quando um modelo de pixels é aceitável</a></li>
+<li class="chapter" data-level="4.11" data-path="modulo-8.html"><a href="modulo-8.html#integridade-m8"><i class="fa fa-check"></i><b>4.11</b> Integridade de imagem: o que a figura não pode esconder</a></li>
+<li class="chapter" data-level="4.12" data-path="modulo-8.html"><a href="modulo-8.html#lembrar-m8"><i class="fa fa-check"></i><b>4.12</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="4.13" data-path="modulo-8.html"><a href="modulo-8.html#checklist-m8"><i class="fa fa-check"></i><b>4.13</b> Checklist e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="4.13.1" data-path="modulo-8.html"><a href="modulo-8.html#checklist-de-toda-figura-publicada"><i class="fa fa-check"></i><b>4.13.1</b> Checklist de toda figura publicada</a></li>
+<li class="chapter" data-level="4.13.2" data-path="modulo-8.html"><a href="modulo-8.html#exerc%C3%ADcio-2"><i class="fa fa-check"></i><b>4.13.2</b> Exercício</a></li>
+</ul></li>
+<li class="chapter" data-level="4.14" data-path="modulo-8.html"><a href="modulo-8.html#discussao-m8"><i class="fa fa-check"></i><b>4.14</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="extended.html"><a href="extended.html"><i class="fa fa-check"></i><b>5</b> Continue na edição Extended</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="extended.html"><a href="extended.html#o-que-n%C3%A3o-muda-entre-as-duas"><i class="fa fa-check"></i><b>5.1</b> O que não muda entre as duas</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="referencias.html"><a href="referencias.html"><i class="fa fa-check"></i>Referências</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Introdução à Pesquisa Científica Assistida por IA — Starter</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="modulo-8" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Módulo 4</span> Figuras Científicas Assistidas por IA<a href="modulo-8.html#modulo-8" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div class="epigrafe">
+<p>Acima de tudo, mostre os dados.</p>
+<p>— Edward Tufte, <em>The Visual Display of Quantitative Information</em>, 1983 <span class="citation">(<a href="#ref-tufte1983">Tufte, 1983</a>)</span></p>
+</div>
+<div id="objetivos-m8" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Objetivos e pré-requisitos<a href="modulo-8.html#objetivos-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Ao final deste módulo você será capaz de:</p>
+<ol style="list-style-type: decimal">
+<li>Explicar por que uma figura gerada por modelo de pixels não é verificável, e por que uma figura gerada por código é.</li>
+<li>Reconhecer os quatro modos de alucinação em figura e o procedimento que detecta cada um.</li>
+<li>Especificar legibilidade em números — corpo de fonte no tamanho final, contraste, paleta — em vez de julgá-la no olho.</li>
+<li>Produzir gráficos quantitativos a partir de código em qualquer das ferramentas correntes, com prompts agnósticos à ferramenta.</li>
+<li>Pedir a um modelo o <strong>código vetorial</strong> de um esquema (SVG, TikZ, Mermaid) em vez de uma imagem.</li>
+<li>Montar uma figura de esquema biológico sem o BioRender, com bibliotecas abertas, e verificar a licença de cada elemento.</li>
+<li>Decidir quando um modelo de pixels é aceitável, e registrar essa decisão de modo que o leitor saiba o que está vendo.</li>
+</ol>
+<p><strong>Pré-requisitos:</strong> a Seção <a href="modulo-1.html#figuras-m1">1.14</a>, do Módulo <a href="modulo-1.html#modulo-1">1</a>, que estabeleceu a paleta segura para daltonismo, o problema do eixo truncado e a figura que responde à pergunta errada. Este módulo continua dali. Não é pré-requisito saber programar.</p>
+<hr />
+</div>
+<div id="frontiers-m8" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> O caso que fixou a questão<a href="modulo-8.html#frontiers-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Em fevereiro de 2024, a <em>Frontiers in Cell and Developmental Biology</em> publicou uma revisão sobre células-tronco espermatogoniais <span class="citation">(<a href="#ref-guo2024">Guo et al., 2024</a>)</span> (<a href="https://doi.org/10.3389/fcell.2023.1339390">doi:10.3389/fcell.2023.1339390</a>). A figura 1 era um esquema anatômico de rato gerado por um modelo generativo de imagem. Os autores <strong>declararam</strong> o uso da ferramenta no texto. O artigo foi retratado em poucos dias <span class="citation">(<a href="#ref-frontiers2024">Frontiers Editorial Office, 2024</a>)</span> (<a href="https://doi.org/10.3389/fcell.2024.1386861">doi:10.3389/fcell.2024.1386861</a>).</p>
+<p>Vale examinar o que falhou, porque a lição não é a que circulou.</p>
+<table>
+<caption><span id="tab:tab-frontiers-m8">Tabela 4.1: </span>Três leituras correntes do episódio e o que o registro público sustenta. A infração não foi usar a ferramenta nem omitir seu uso: foi publicar uma figura cujo conteúdo não correspondia a nada.</caption>
+<colgroup>
+<col width="31%" />
+<col width="68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">O que se costuma dizer</th>
+<th align="left">O que de fato ocorreu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">o problema foi usar IA</td>
+<td align="left">a política da revista permitia IA declarada; o uso não era a infração</td>
+</tr>
+<tr class="even">
+<td align="left">o problema foi não declarar</td>
+<td align="left">o uso foi declarado no próprio artigo, e isso não bastou</td>
+</tr>
+<tr class="odd">
+<td align="left">o problema foi a revisão por pares</td>
+<td align="left">o revisor relatou ter avaliado o mérito científico do texto, não as figuras</td>
+</tr>
+</tbody>
+</table>
+<p>A figura trazia rótulos que não são palavras, estruturas anatômicas que não existem e proporções impossíveis. Nada disso é defeito de uma ferramenta específica: é o comportamento esperado de um sistema treinado para produzir imagens <strong>plausíveis</strong>, não imagens <strong>corretas</strong>. É o mesmo mecanismo da alucinação textual da Seção <a href="modulo-1.html#alucinacao-m1">1.9.1</a>, com outro suporte.</p>
+<p>E há o ponto que torna o episódio útil como caso de ensino: a declaração de uso não conserta nada. Declarar que uma figura foi gerada por IA informa a procedência e <strong>não</strong> informa a correção. O leitor continua sem meio de verificar o que vê, e é a verificabilidade, não a procedência, que a publicação científica exige.</p>
+<hr />
+</div>
+<div id="pixels-codigo-m8" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> A distinção que organiza o módulo<a href="modulo-8.html#pixels-codigo-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Um modelo generativo de imagem — difusão (<em><a href="https://en.wikipedia.org/wiki/Diffusion_model">diffusion model</a></em>) ou transformador de imagem — produz um arranjo de pixels que se parece com o que se pediu. Um modelo de linguagem que escreve código produz <strong>instruções de desenho</strong> que podem ser lidas, conferidas e reexecutadas.</p>
+<table>
+<caption><span id="tab:tab-pixels-m8">Tabela 4.2: </span>As duas rotas, comparadas pelos critérios que a publicação científica cobra. A última linha deixa de ser detalhe quando o livro ou o artigo precisa de uma versão em outro idioma.</caption>
+<colgroup>
+<col width="21%" />
+<col width="39%" />
+<col width="39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Critério</th>
+<th align="left">Figura em pixels</th>
+<th align="left">Figura a partir de código</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Origem do conteúdo</td>
+<td align="left">a distribuição aprendida pelo modelo</td>
+<td align="left">o conjunto de dados declarado no script</td>
+</tr>
+<tr class="even">
+<td align="left">Reexecutável</td>
+<td align="left">não: outra execução dá outra imagem</td>
+<td align="left">sim: mesmo código, mesma imagem</td>
+</tr>
+<tr class="odd">
+<td align="left">Auditável</td>
+<td align="left">não: não há dado nem instrução por trás</td>
+<td align="left">sim: o código é o registro</td>
+</tr>
+<tr class="even">
+<td align="left">Correção de um erro</td>
+<td align="left">regerar e torcer</td>
+<td align="left">uma linha</td>
+</tr>
+<tr class="odd">
+<td align="left">Classe de verificação</td>
+<td align="left">nenhuma</td>
+<td align="left">CV1, ferramenta determinística</td>
+</tr>
+<tr class="even">
+<td align="left">Tradução do rótulo</td>
+<td align="left">refazer a imagem inteira</td>
+<td align="left">uma variável</td>
+</tr>
+</tbody>
+</table>
+<p>Daí a regra operacional deste módulo, e ela cabe numa linha:</p>
+<div class="protocolo">
+<p><strong>A IA escreve o código que desenha a figura. Ela não desenha a figura.</strong></p>
+<p>Vale para gráfico quantitativo e vale para esquema. O que muda é a linguagem do código —
+<code>matplotlib</code>, <code>ggplot2</code>, SVG, TikZ, Mermaid —, não o princípio.</p>
+<p>Toda figura publicada tem, no repositório, o script que a gerou e o dado que ela representa.
+Uma figura sem os dois é uma afirmação sem fonte.</p>
+</div>
+<p>Esta regra não é purismo estético. <span class="citation">Wilson et al. (<a href="#ref-wilson2017">2017</a>)</span> (<a href="https://doi.org/10.1371/journal.pcbi.1005510">doi:10.1371/journal.pcbi.1005510</a>) trata o ponto de forma mais geral: um resultado que não pode ser reproduzido a partir dos insumos declarados não é um resultado, é uma lembrança. A figura é um resultado.</p>
+<hr />
+</div>
+<div id="alucinacao-figura-m8" class="section level2 hasAnchor" number="4.4">
+<h2><span class="header-section-number">4.4</span> Os quatro modos de alucinação em figura<a href="modulo-8.html#alucinacao-figura-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<caption><span id="tab:tab-modos-m8">Tabela 4.3: </span>Os quatro modos, com o procedimento que detecta cada um. Os dois primeiros aparecem em figuras geradas por modelo de pixels; os dois últimos aparecem também em figuras feitas por código, quando o código foi escrito por um modelo e não foi conferido.</caption>
+<colgroup>
+<col width="14%" />
+<col width="51%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Modo</th>
+<th align="left">Como se manifesta</th>
+<th align="left">Como se detecta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Rótulo fabricado</td>
+<td align="left">texto com forma de palavra que não é palavra, ou termo real aplicado à estrutura errada</td>
+<td align="left">ler cada rótulo em voz alta e localizá-lo na fonte</td>
+</tr>
+<tr class="even">
+<td align="left">Estrutura impossível</td>
+<td align="left">anatomia, topologia ou estequiometria que não existe</td>
+<td align="left">conferir com um atlas ou com quem conhece o sistema</td>
+</tr>
+<tr class="odd">
+<td align="left">Eixo que não corresponde</td>
+<td align="left">escala, unidade ou limite que não batem com o dado da tabela</td>
+<td align="left">recalcular dois pontos extremos a partir do dado bruto</td>
+</tr>
+<tr class="even">
+<td align="left">Interpolação inventada</td>
+<td align="left">curva suave desenhada entre pontos medidos, sugerindo medidas que não houve</td>
+<td align="left">contar os pontos no gráfico e comparar com o n declarado</td>
+</tr>
+</tbody>
+</table>
+<p>Os dois últimos merecem atenção porque sobrevivem à regra de gerar por código. Um modelo que escreve um script de gráfico pode acertar a sintaxe e errar o dado: inverter grupos, assumir unidade diferente, ou aplicar uma suavização que o enunciado não pediu.</p>
+<p>A <strong>interpolação inventada</strong> é a mais perniciosa em biologia. Peça a um modelo um gráfico de curva de crescimento com seis pontos medidos e é comum receber uma curva contínua ajustada por <em>spline</em>. A curva não é falsa — é uma escolha de representação —, mas ela afirma, visualmente, que houve medida onde não houve. O leitor que estima um valor intermediário a partir dela está lendo o algoritmo, não o experimento.</p>
+<div class="auditoria">
+<p><strong>O prompt que fecha a porta.</strong> Três restrições que custam uma linha e eliminam a maior parte do problema:</p>
+<pre><code>Desenhe APENAS os pontos medidos. Nenhuma curva de ajuste,
+suavização ou interpolação, a menos que eu peça e nomeie o
+modelo de ajuste.
+
+Nenhum rótulo, unidade ou valor que não esteja no conjunto de
+dados que forneci. Se faltar um rótulo, deixe o eixo sem
+título e me diga o que faltou.
+
+Ao final, imprima o número de observações efetivamente
+plotadas por grupo, para eu conferir com o meu n.</code></pre>
+<p>A terceira é a mais útil e a menos usada: ela transforma a conferência do n numa saída do próprio script, e pega silenciosamente as linhas descartadas por valor ausente.</p>
+</div>
+<hr />
+</div>
+<div id="legibilidade-m8" class="section level2 hasAnchor" number="4.5">
+<h2><span class="header-section-number">4.5</span> Legibilidade é um número, não uma impressão<a href="modulo-8.html#legibilidade-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>“A figura está legível?” não é pergunta respondível no olho, porque a tela e a página têm escalas diferentes. A pergunta respondível é: <strong>qual o corpo da fonte no tamanho final de impressão?</strong></p>
+<p>A conta é direta. Uma figura desenhada com 10 cm de largura e reduzida para 5 cm numa coluna de revista tem suas fontes reduzidas pela metade. Um rótulo de 8 pt vira 4 pt, e 4 pt não se lê.</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="modulo-8.html#cb50-1" tabindex="-1"></a>larg_desenho <span class="ot">&lt;-</span> <span class="fl">17.0</span>   <span class="co"># cm, largura de desenho da figura</span></span>
+<span id="cb50-2"><a href="modulo-8.html#cb50-2" tabindex="-1"></a>larg_final   <span class="ot">&lt;-</span> <span class="fl">8.5</span>    <span class="co"># cm, largura da coluna na publicação</span></span>
+<span id="cb50-3"><a href="modulo-8.html#cb50-3" tabindex="-1"></a>fonte_desenho <span class="ot">&lt;-</span> <span class="dv">10</span>    <span class="co"># pt, corpo usado nos rótulos</span></span>
+<span id="cb50-4"><a href="modulo-8.html#cb50-4" tabindex="-1"></a></span>
+<span id="cb50-5"><a href="modulo-8.html#cb50-5" tabindex="-1"></a>escala <span class="ot">&lt;-</span> larg_final <span class="sc">/</span> larg_desenho</span>
+<span id="cb50-6"><a href="modulo-8.html#cb50-6" tabindex="-1"></a>fonte_final <span class="ot">&lt;-</span> fonte_desenho <span class="sc">*</span> escala</span></code></pre></div>
+<pre><code>## fator de redução : 0,50</code></pre>
+<pre><code>## corpo final      : 5,0 pt</code></pre>
+<pre><code>## corpo de desenho necessário para 7 pt finais: 14 pt</code></pre>
+<p>A regra que decorre é simples e resolve o problema de uma vez: <strong>desenhe a figura no tamanho final</strong>. Se a coluna tem 8,5 cm, desenhe com 8,5 cm de largura e escolha os corpos de fonte diretamente. Nenhuma redução acontece depois, e o que você vê na tela é o que o leitor vê no papel.</p>
+<p>É o que este livro faz. Todas as figuras são desenhadas com 11,3 cm — a largura útil da página A5 — e inseridas sem redução.</p>
+<table>
+<caption><span id="tab:tab-legibilidade-m8">Tabela 4.4: </span>Pisos práticos, no tamanho final de impressão. Abaixo deles a figura ainda parece aceitável na tela do autor e deixa de ser legível no papel e na tela de um leitor em aparelho pequeno.</caption>
+<thead>
+<tr class="header">
+<th align="left">Elemento</th>
+<th align="left">Mínimo no tamanho final</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Rótulo de eixo</td>
+<td align="left">8 pt</td>
+</tr>
+<tr class="even">
+<td align="left">Marcas numéricas do eixo</td>
+<td align="left">7 pt</td>
+</tr>
+<tr class="odd">
+<td align="left">Legenda interna</td>
+<td align="left">7 pt</td>
+</tr>
+<tr class="even">
+<td align="left">Anotação sobre o gráfico</td>
+<td align="left">7 pt</td>
+</tr>
+<tr class="odd">
+<td align="left">Espessura de linha de dado</td>
+<td align="left">0,75 pt</td>
+</tr>
+</tbody>
+</table>
+<p>Três outros critérios completam a especificação, e os três são conferíveis:</p>
+<ul>
+<li><strong>Contraste.</strong> Texto em cinza-claro sobre branco falha em impressão monocromática. Preto ou cinza-escuro para texto.</li>
+<li><strong>Paleta segura para daltonismo</strong> (<em><a href="https://en.wikipedia.org/wiki/Color_blindness">color blindness</a></em>), pela razão e com a paleta da Seção <a href="modulo-1.html#figuras-m1">1.14</a> — <span class="citation">Wong (<a href="#ref-wong2011">2011</a>)</span> (<a href="https://doi.org/10.1038/nmeth.1618">doi:10.1038/nmeth.1618</a>).</li>
+<li><strong>Cor nunca sozinha.</strong> Todo grupo distinguido por cor também se distingue por forma de marcador, traço ou rótulo direto. É o que mantém a figura legível em fotocópia.</li>
+</ul>
+<p>A Figura <a href="modulo-8.html#fig:fig-cor-sozinha-m8">4.1</a> mostra o terceiro critério em ação, e mostra na própria página: as duas versões abaixo saíram do mesmo conjunto de dados, e esta página está impressa exatamente como sairia a fotocópia de um artigo.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:fig-cor-sozinha-m8"></span>
+<img src="introducao-pesquisa-cientifica-assistida-por-ia-starter_files/figure-html/fig-cor-sozinha-m8-1.png" alt="Cor nunca sozinha. À esquerda, três curvas de crescimento distinguidas apenas por cor — verde, laranja e azul no original, convertidas aqui para os cinzas de luminância equivalente que um leitor daltônico, uma fotocópia ou esta página impressa entregam. À direita, as mesmas três curvas distinguidas por tipo de traço e rótulo direto na ponta: legíveis sem nenhuma cor. Conjunto didático construído para este livro." width="90%" />
+<p class="caption">
+Figura 4.1: Cor nunca sozinha. À esquerda, três curvas de crescimento distinguidas apenas por cor — verde, laranja e azul no original, convertidas aqui para os cinzas de luminância equivalente que um leitor daltônico, uma fotocópia ou esta página impressa entregam. À direita, as mesmas três curvas distinguidas por tipo de traço e rótulo direto na ponta: legíveis sem nenhuma cor. Conjunto didático construído para este livro.
+</p>
+</div>
+<p><span class="citation">Rougier et al. (<a href="#ref-rougier2014">2014</a>)</span> (<a href="https://doi.org/10.1371/journal.pcbi.1003833">doi:10.1371/journal.pcbi.1003833</a>) reúne o restante em dez regras curtas, e vale como leitura de meia hora antes de desenhar qualquer figura.</p>
+<hr />
+</div>
+<div id="barras-pontos-m8" class="section level2 hasAnchor" number="4.6">
+<h2><span class="header-section-number">4.6</span> O gráfico é um argumento: barras contra pontos<a href="modulo-8.html#barras-pontos-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A escolha do tipo de gráfico não é decoração. Ela decide o que o leitor consegue e o que não consegue verificar — e é a decisão em que um modelo de linguagem mais tende a devolver o hábito do campo em vez do que o dado pede.</p>
+<p>O conjunto abaixo é um ensaio de viabilidade celular com quatro condições e seis replicatas por condição.</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="modulo-8.html#cb54-1" tabindex="-1"></a>viab <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb54-2"><a href="modulo-8.html#cb54-2" tabindex="-1"></a>  <span class="at">condicao =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Veículo&quot;</span>, <span class="st">&quot;Fármaco A&quot;</span>,</span>
+<span id="cb54-3"><a href="modulo-8.html#cb54-3" tabindex="-1"></a>                   <span class="st">&quot;Fármaco B&quot;</span>, <span class="st">&quot;Combinação&quot;</span>), <span class="at">each =</span> <span class="dv">6</span>),</span>
+<span id="cb54-4"><a href="modulo-8.html#cb54-4" tabindex="-1"></a>  <span class="at">valor =</span> <span class="fu">c</span>(<span class="dv">98</span>, <span class="dv">101</span>,  <span class="dv">96</span>,  <span class="dv">99</span>, <span class="dv">103</span>,  <span class="dv">97</span>,    <span class="co"># veículo</span></span>
+<span id="cb54-5"><a href="modulo-8.html#cb54-5" tabindex="-1"></a>            <span class="dv">72</span>,  <span class="dv">75</span>,  <span class="dv">69</span>,  <span class="dv">78</span>,  <span class="dv">71</span>,  <span class="dv">74</span>,    <span class="co"># fármaco A</span></span>
+<span id="cb54-6"><a href="modulo-8.html#cb54-6" tabindex="-1"></a>            <span class="dv">95</span>,  <span class="dv">92</span>,  <span class="dv">97</span>,  <span class="dv">48</span>,  <span class="dv">45</span>,  <span class="dv">51</span>,    <span class="co"># fármaco B</span></span>
+<span id="cb54-7"><a href="modulo-8.html#cb54-7" tabindex="-1"></a>            <span class="dv">41</span>,  <span class="dv">39</span>,  <span class="dv">44</span>,  <span class="dv">37</span>,  <span class="dv">43</span>,  <span class="dv">40</span>))   <span class="co"># combinação</span></span></code></pre></div>
+<table>
+<caption><span id="tab:resumo-viab-m8">Tabela 4.5: </span>Resumo do ensaio de viabilidade, em porcentagem do veículo. Fármaco A e Fármaco B têm médias praticamente iguais, e um teste t entre os dois devolve p = 0,87. A tabela não contém o que importa.</caption>
+<thead>
+<tr class="header">
+<th align="left">Condição</th>
+<th align="left">Média</th>
+<th align="left">DP</th>
+<th align="left">Erro-padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Veículo</td>
+<td align="left">99,0</td>
+<td align="left">2,6</td>
+<td align="left">1,1</td>
+</tr>
+<tr class="even">
+<td align="left">Fármaco A</td>
+<td align="left">73,2</td>
+<td align="left">3,2</td>
+<td align="left">1,3</td>
+</tr>
+<tr class="odd">
+<td align="left">Fármaco B</td>
+<td align="left">71,3</td>
+<td align="left">25,7</td>
+<td align="left">10,5</td>
+</tr>
+<tr class="even">
+<td align="left">Combinação</td>
+<td align="left">40,7</td>
+<td align="left">2,6</td>
+<td align="left">1,1</td>
+</tr>
+</tbody>
+</table>
+<p>Fármaco A e Fármaco B têm médias de 73,2 % e 71,3 %. Um gráfico de barras com erro-padrão mostra duas barras quase idênticas, e a conclusão natural é que os dois compostos fazem a mesma coisa.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:fig-barras-pontos-m8"></span>
+<img src="introducao-pesquisa-cientifica-assistida-por-ia-starter_files/figure-html/fig-barras-pontos-m8-1.png" alt="O mesmo conjunto de dados, duas representações. Em cima, barras com erro-padrão: Fármaco A e Fármaco B parecem equivalentes. Embaixo, as 24 observações individuais: o Fármaco B é bimodal — três poços perto de 95 % e três perto de 48 % —, e o que a barra resumia como “efeito moderado” é, na verdade, um ensaio que falhou em metade das placas. Conjunto didático construído para este livro." width="90%" />
+<p class="caption">
+Figura 4.2: O mesmo conjunto de dados, duas representações. Em cima, barras com erro-padrão: Fármaco A e Fármaco B parecem equivalentes. Embaixo, as 24 observações individuais: o Fármaco B é bimodal — três poços perto de 95 % e três perto de 48 % —, e o que a barra resumia como “efeito moderado” é, na verdade, um ensaio que falhou em metade das placas. Conjunto didático construído para este livro.
+</p>
+</div>
+<p>O painel de baixo mostra o que a barra escondia. O Fármaco B não produz efeito moderado em todos os poços: produz <strong>efeito nulo em três e efeito forte em três</strong>. Esse padrão tem explicações concretas — duas placas processadas em dias diferentes, um lote de composto que precipitou, um erro de pipetagem em metade da placa — e todas são investigáveis. Nenhuma delas é visível no gráfico de barras.</p>
+<p><span class="citation">Weissgerber et al. (<a href="#ref-weissgerber2015">2015</a>)</span> (<a href="https://doi.org/10.1371/journal.pbio.1002128">doi:10.1371/journal.pbio.1002128</a>) documenta a frequência desse apagamento na literatura biomédica. A recomendação que decorre é operacional:</p>
+<div class="protocolo">
+<p><strong>Regra do n pequeno</strong></p>
+<p>Com <strong>n ≤ 20 por grupo</strong>, mostre as observações individuais. A barra com erro-padrão é um
+resumo de três números que descarta todos os outros, e com n pequeno os outros são a
+informação.</p>
+<p>Com n grande, use uma representação que ainda mostre a forma da distribuição — violino, caixa
+com pontos, histograma —, nunca apenas média e barra de erro.</p>
+<p>E declare <strong>qual</strong> barra de erro: desvio-padrão, erro-padrão e intervalo de confiança são
+três coisas diferentes, e uma figura que não diz qual é não é interpretável.</p>
+</div>
+<div class="auditoria">
+<p><strong>O que perguntar ao modelo, e o que não perguntar.</strong></p>
+<p><em>Ineficaz:</em> “faça um gráfico de barras com erro-padrão destes dados”. O modelo executa, e o
+resultado esconde a bimodalidade sem que ninguém mente.</p>
+<p><em>Eficaz:</em> “Antes de escolher o tipo de gráfico, examine a distribuição de cada grupo e me
+diga se algum é bimodal, assimétrico ou tem valor extremo. Só depois recomende uma
+representação, e justifique a escolha pelo que encontrou. Se a distribuição desaconselhar
+barras, diga isso explicitamente.”</p>
+<p>A ordem importa: pedir o diagnóstico <strong>antes</strong> da representação impede que a escolha do
+gráfico seja feita por hábito do campo.</p>
+</div>
+<hr />
+</div>
+<div id="ferramentas-m8" class="section level2 hasAnchor" number="4.7">
+<h2><span class="header-section-number">4.7</span> Ferramentas de gráfico: o que muda e o que não muda<a href="modulo-8.html#ferramentas-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>O princípio é agnóstico; a sintaxe não. Vale saber o que cada ferramenta resolve bem, para pedir ao modelo na linguagem certa em vez de aceitar a que ele preferir.</p>
+<table>
+<caption><span id="tab:tab-ferramentas-m8">Tabela 4.6: </span>As cinco ferramentas correntes. Nenhuma é melhor que as outras em geral; cada linha da direita é a situação em que a escolha se justifica. O livro não recomenda uma: recomenda que a escolha esteja registrada junto com a figura.</caption>
+<colgroup>
+<col width="12%" />
+<col width="15%" />
+<col width="72%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Ferramenta</th>
+<th align="left">Linguagem</th>
+<th align="left">Onde é a melhor escolha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">matplotlib</td>
+<td align="left">Python</td>
+<td align="left">controle total do traçado e figuras compostas para publicação</td>
+</tr>
+<tr class="even">
+<td align="left">seaborn</td>
+<td align="left">Python</td>
+<td align="left">exploração rápida da distribuição antes de decidir a figura final</td>
+</tr>
+<tr class="odd">
+<td align="left">ggplot2</td>
+<td align="left">R</td>
+<td align="left">gramática de camadas; painéis por fator com uma linha</td>
+</tr>
+<tr class="even">
+<td align="left">plotly</td>
+<td align="left">Python, R, JS</td>
+<td align="left">figura interativa para material suplementar ou página web</td>
+</tr>
+<tr class="odd">
+<td align="left">gnuplot</td>
+<td align="left">própria</td>
+<td align="left">lotes de gráficos em pipeline, sem interpretador pesado</td>
+</tr>
+</tbody>
+</table>
+<p>Duas observações práticas que economizam retrabalho.</p>
+<p>A primeira: <strong>plotly gera figura interativa, e a versão estática dela costuma ser pior</strong> que a de matplotlib ou ggplot2. Use plotly para o suplementar e para a tela; gere a figura do artigo na ferramenta estática.</p>
+<p>A segunda: <strong>seaborn é um atalho sobre matplotlib</strong>. Pedir “em seaborn” não impede ajustar depois com matplotlib, e é o fluxo normal: seaborn decide a estrutura, matplotlib ajusta corpo de fonte, tamanho e margens para o tamanho final.</p>
+<div class="prompt">
+<pre><code>Escreva o código que gera esta figura, com estas restrições:
+
+1. Ferramenta: &lt;matplotlib | ggplot2 | seaborn | plotly |
+   gnuplot&gt;. Não troque sem me avisar.
+2. Tamanho final: largura de 8,5 cm, altura de 6,0 cm. Defina
+   isso no código, não por redução posterior.
+3. Corpo de fonte: rótulos de eixo 8 pt, marcas 7 pt.
+4. Paleta Okabe-Ito; cada grupo também distinto por forma de
+   marcador.
+5. Apenas os pontos medidos; nenhuma suavização.
+6. Salve em formato vetorial (PDF ou SVG), não em PNG.
+7. Imprima o n plotado por grupo ao final.
+
+Comente cada bloco em uma linha, para que eu entenda o que
+cada parte faz sem saber a linguagem.</code></pre>
+</div>
+<p>O item 6 é o que mais se esquece e o que mais encarece depois: um PNG de 300 dpi não pode ser corrigido nem reescalado sem perda, e uma revista que pede 600 dpi obriga a regerar tudo. Formato vetorial não tem resolução — tem o traçado.</p>
+<p>O item 7 é a conferência de n já vista, e o último item é a diferença entre um script que você mantém e um script que você joga fora.</p>
+<hr />
+</div>
+<div id="vetorial-m8" class="section level2 hasAnchor" number="4.8">
+<h2><span class="header-section-number">4.8</span> Esquemas e diagramas: peça o código vetorial<a href="modulo-8.html#vetorial-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Para uma figura conceitual — fluxo de trabalho, via de sinalização, desenho experimental — a tentação de usar um modelo de pixels é maior, porque não há dado para plotar. É aí que o caso da Seção <a href="modulo-8.html#frontiers-m8">4.2</a> acontece.</p>
+<p>A rota correta é a mesma: <strong>peça o código</strong>. Três linguagens cobrem praticamente tudo o que um artigo de ciências da vida precisa.</p>
+<table>
+<caption><span id="tab:tab-vetorial-m8">Tabela 4.7: </span>Três linguagens de desenho vetorial que um modelo de linguagem escreve. O resultado é texto: entra no controle de versão, é conferível linha a linha, e um rótulo errado se corrige onde ele está escrito.</caption>
+<colgroup>
+<col width="7%" />
+<col width="55%" />
+<col width="37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Linguagem</th>
+<th align="left">Para que serve</th>
+<th align="left">O modelo escreve bem?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Mermaid</td>
+<td align="left">fluxogramas e diagramas de decisão escritos em texto quase natural</td>
+<td align="left">sim, é a mais confiável</td>
+</tr>
+<tr class="even">
+<td align="left">SVG</td>
+<td align="left">formato vetorial da web; qualquer esquema, editável depois no Inkscape</td>
+<td align="left">sim para esquemas simples; conferir coordenadas</td>
+</tr>
+<tr class="odd">
+<td align="left">TikZ</td>
+<td align="left">desenho técnico dentro do LaTeX, com precisão geométrica e fórmulas</td>
+<td align="left">sim, com iteração</td>
+</tr>
+</tbody>
+</table>
+<p>A vantagem decisiva aparece na manutenção. Um esquema em SVG com dez rótulos, traduzido para o inglês, é uma substituição de dez cadeias de texto. O mesmo esquema em PNG é um pedido de refazer a figura.</p>
+<p>E há a vantagem de auditoria: <strong>um esquema em código não pode conter um rótulo que você não escreveu</strong>. O modo de falha do rato da <em>Frontiers</em> — texto com forma de palavra que não é palavra — é impossível por construção, porque cada rótulo passou pelo seu teclado ou pelos seus olhos.</p>
+<div class="auditoria">
+<p><strong>Conferência de um SVG escrito por modelo.</strong> Três passos, cinco minutos:</p>
+<ol style="list-style-type: decimal">
+<li>Abrir o arquivo em editor de texto e <strong>procurar por todo texto visível</strong> — em SVG, cada rótulo está entre <code>&lt;text&gt;</code> e <code>&lt;/text&gt;</code>. Ler a lista inteira.</li>
+<li>Abrir no navegador e comparar com o que o código diz. Elementos sobrepostos, fora da área visível ou com cor igual ao fundo são o erro mais comum.</li>
+<li>Conferir que a figura <strong>afirma o que você quis afirmar</strong>: a seta aponta na direção certa, a hierarquia está correta, nada sugere relação causal onde há apenas associação.</li>
+</ol>
+<p>O passo 3 não é automatizável e é o que importa.</p>
+</div>
+<hr />
+</div>
+<div id="biorender-m8" class="section level2 hasAnchor" number="4.9">
+<h2><span class="header-section-number">4.9</span> Alternativas abertas ao BioRender<a href="modulo-8.html#biorender-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>O BioRender resolve um problema real: montar um esquema biológico com ícones corretos, sem desenhar cada organela. O problema que ele cria aparece na hora de publicar, e é de licença.</p>
+<div class="auditoria">
+<p><strong>A armadilha do plano gratuito.</strong> Em ferramentas de ilustração com plano gratuito, a saída costuma vir com marca d’água e com uso restrito — tipicamente a usos não comerciais, o que <strong>inclui a publicação em periódico comercial</strong> e inclui um livro à venda. A licença que permite publicar é paga, e é cobrada por pessoa.</p>
+<p>Isto não é crítica à ferramenta: é um modelo de negócio legítimo e declarado. É uma restrição de projeto, e precisa ser conhecida <strong>antes</strong> de a figura estar pronta, não na submissão.</p>
+<p>Confira os termos vigentes na própria ferramenta no momento em que for usá-la. Termos de licença mudam, e esta é uma afirmação de classe CV2: verificável em fonte indexada, não na memória de um modelo — nem neste livro, cuja data de compilação você conhece.</p>
+</div>
+<p>A alternativa aberta tem três peças, e nenhuma delas é uma ferramenta de IA.</p>
+<p><strong>1. Biblioteca de ícones com licença explícita.</strong> O <a href="https://bioicons.com/">Bioicons</a> reúne cerca de 2 800 ícones científicos em SVG, de download direto. A licença é <strong>por ícone</strong>, não do acervo: CC0, CC BY, CC BY-SA, MIT e BSD convivem na mesma página, e o filtro de licença fica no topo. Para material comercial, o caminho seguro é filtrar por CC0 e MIT, que não exigem atribuição nem impõem condições à obra derivada; CC BY exige crédito, e CC BY-SA exige que a figura resultante herde a mesma licença — o que normalmente é incompatível com a cessão de direitos exigida por uma editora.</p>
+<p>Outros acervos citados com frequência nessa função são o SciDraw, a galeria de imagens do DBCLS e a biblioteca de ícones do Reactome. Não reproduzo aqui os termos de licença deles porque não consegui lê-los nas páginas públicas na data desta compilação — e afirmar licença por memória é exatamente o erro que este livro trata. Verifique na fonte antes de usar.</p>
+<p><strong>2. Editor vetorial.</strong> O <a href="https://inkscape.org/">Inkscape</a> é software livre sob licença GPL e edita SVG. É onde os ícones são posicionados, redimensionados e rotulados.</p>
+<p><strong>3. Montagem registrada.</strong> A figura final é um SVG versionado no repositório, com um arquivo ao lado listando a origem e a licença de cada ícone usado.</p>
+<table>
+<caption><span id="tab:tab-procedencia-m8">Tabela 4.8: </span>Exemplo do arquivo de procedência que acompanha cada esquema. Parece burocracia até a primeira vez que uma revista pergunta a origem de um elemento gráfico, ou até a primeira tradução do material.</caption>
+<thead>
+<tr class="header">
+<th align="left">Elemento</th>
+<th align="left">Origem</th>
+<th align="left">Licença</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">celula_epitelial.svg</td>
+<td align="left">Bioicons</td>
+<td align="left">CC0</td>
+</tr>
+<tr class="even">
+<td align="left">bacteria_bastonete.svg</td>
+<td align="left">Bioicons</td>
+<td align="left">MIT</td>
+</tr>
+<tr class="odd">
+<td align="left">seta_fluxo.svg</td>
+<td align="left">desenhado</td>
+<td align="left">própria</td>
+</tr>
+<tr class="even">
+<td align="left">rótulos e eixos</td>
+<td align="left">escritos</td>
+<td align="left">própria</td>
+</tr>
+</tbody>
+</table>
+<p>Onde a IA entra nesse fluxo, de forma legítima: escrevendo o SVG de montagem que posiciona os ícones, gerando o rótulo em dois idiomas, e revisando a lista de procedência contra os arquivos presentes na pasta. Não entra desenhando a célula.</p>
+<hr />
+</div>
+<div id="pixels-ok-m8" class="section level2 hasAnchor" number="4.10">
+<h2><span class="header-section-number">4.10</span> Quando um modelo de pixels é aceitável<a href="modulo-8.html#pixels-ok-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Há usos legítimos, e vale nomeá-los para que a regra não vire superstição.</p>
+<table>
+<caption><span id="tab:tab-usos-m8">Tabela 4.9: </span>A linha divisória é se a imagem afirma algo sobre o mundo. Ilustração que decora pode ser gerada; figura que informa, não.</caption>
+<thead>
+<tr class="header">
+<th align="left">Uso</th>
+<th align="left">Veredito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Capa, pôster, slide de abertura</td>
+<td align="left">aceitável, declarado</td>
+</tr>
+<tr class="even">
+<td align="left">Rascunho de composição</td>
+<td align="left">aceitável, descartado depois</td>
+</tr>
+<tr class="odd">
+<td align="left">Ícone decorativo sem conteúdo técnico</td>
+<td align="left">aceitável, declarado</td>
+</tr>
+<tr class="even">
+<td align="left">Qualquer figura numerada do artigo</td>
+<td align="left">não</td>
+</tr>
+<tr class="odd">
+<td align="left">Qualquer esquema anatômico ou molecular</td>
+<td align="left">não</td>
+</tr>
+<tr class="even">
+<td align="left">Qualquer coisa que represente dado</td>
+<td align="left">não</td>
+</tr>
+</tbody>
+</table>
+<p>E a <strong>vetorização</strong>, que é a pergunta mais frequente. Converter um PNG gerado por IA em SVG com um traçador automático produz um arquivo vetorial de milhares de caminhos sem significado: não é editável, não é menor, e não corrige nenhum dos erros do original. A anatomia impossível continua impossível, agora em curvas de Bézier.</p>
+<p>O fluxo honesto é outro, e tem um passo só:</p>
+<div class="protocolo">
+<p><strong>Da imagem gerada ao vetor utilizável</strong></p>
+<ol style="list-style-type: decimal">
+<li>Trate a imagem gerada como <strong>referência de composição</strong>, não como arte final: o que ela
+fornece é o arranjo, o enquadramento, a ideia.</li>
+<li><strong>Redesenhe</strong> os elementos, no Inkscape ou em código, a partir de ícones de licença
+conhecida e de formas suas.</li>
+<li>Jogue a imagem original fora. Ela não entra no repositório, porque não entra na figura.</li>
+</ol>
+<p>O que se aproveita é a decisão de composição. O que não se aproveita é um só pixel.</p>
+</div>
+<p>Quando um modelo de pixels for usado num uso aceitável, declare na legenda: <em>“Ilustração gerada por modelo generativo de imagem; não representa dados.”</em> A frase é curta e resolve a ambiguidade que o caso da <em>Frontiers</em> deixou.</p>
+<hr />
+</div>
+<div id="integridade-m8" class="section level2 hasAnchor" number="4.11">
+<h2><span class="header-section-number">4.11</span> Integridade de imagem: o que a figura não pode esconder<a href="modulo-8.html#integridade-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Um último ponto, que antecede a IA e que ela torna mais fácil de violar sem intenção.</p>
+<p><span class="citation">Bik et al. (<a href="#ref-bik2016">2016</a>)</span> (<a href="https://doi.org/10.1128/mBio.00809-16">doi:10.1128/mBio.00809-16</a>) examinou mais de vinte mil artigos e encontrou duplicação inapropriada de imagem em cerca de 4 % deles — a maior parte por descuido de montagem, não por fraude deliberada. Géis, <em>blots</em> e fotomicrografias são o terreno desse problema, e as regras valem independentemente de IA:</p>
+<div class="protocolo">
+<p><strong>Regras de manipulação de imagem experimental</strong></p>
+<ol style="list-style-type: decimal">
+<li>Ajuste de brilho e contraste é <strong>linear e aplicado à imagem inteira</strong>, nunca a uma região.</li>
+<li>Nenhum elemento é apagado, clonado, inserido ou movido.</li>
+<li>Raias de gel recortadas e recolocadas lado a lado são separadas por linha visível, e o
+recorte é declarado na legenda.</li>
+<li>A imagem original, sem ajuste, fica arquivada com o nome do arquivo bruto registrado.</li>
+<li>Nenhuma ferramenta de “melhoria”, “remoção de ruído” ou “preenchimento” por IA é aplicada
+a imagem experimental — essas ferramentas <strong>inventam conteúdo</strong> onde havia ruído, e o
+conteúdo inventado é indistinguível do medido.</li>
+</ol>
+<p>A regra 5 é a nova, e é a que mais se viola sem perceber: o recurso está embutido no aplicativo
+de câmera, no visualizador e no editor, às vezes ligado por padrão.</p>
+</div>
+<p>A regra 5 merece uma linha a mais. Um filtro de remoção de ruído por rede neural não limpa a imagem: ele <strong>substitui</strong> as regiões ruidosas pelo que é estatisticamente provável naquele contexto. Numa fotomicrografia, isso pode criar uma estrutura que não estava lá, com aparência perfeitamente convincente. É alucinação, com a diferença de que ninguém a declarou.</p>
+<hr />
+</div>
+<div id="lembrar-m8" class="section level2 hasAnchor" number="4.12">
+<h2><span class="header-section-number">4.12</span> O que você precisa lembrar<a href="modulo-8.html#lembrar-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li><strong>A IA escreve o código que desenha a figura. Ela não desenha a figura.</strong> Toda figura publicada tem, no repositório, o script que a gerou e o dado que ela representa.</li>
+<li>Declarar que uma figura foi gerada por IA informa a procedência e <strong>não</strong> informa a correção. O que a publicação científica exige é verificabilidade, e foi isso que faltou no caso da <em>Frontiers</em>.</li>
+<li>Legibilidade é um número, não uma impressão: desenhe no tamanho final e escolha ali o corpo de cada fonte. Uma figura reduzida à metade reduz as fontes à metade, e 4 pt não se lê.</li>
+<li><strong>Cor nunca sozinha.</strong> Todo grupo distinguido por cor também se distingue por forma de marcador, traço ou rótulo direto — é o que mantém a figura legível na fotocópia.</li>
+<li>Com n ≤ 20 por grupo, mostre as observações individuais e diga qual é a barra de erro. Duas médias quase idênticas podem ser efeito moderado em todos os poços ou efeito nulo em metade deles.</li>
+<li>Nenhuma curva, suavização ou interpolação que não tenha sido pedida e nomeada; e o script imprime o n plotado por grupo, para você conferir com o n dos métodos.</li>
+<li>Para esquema, peça o código vetorial e registre a licença de cada ícone de terceiro. Filtro de ruído por rede neural não limpa a imagem: substitui o ruído pelo que é estatisticamente provável naquele contexto — é alucinação, com a diferença de que ninguém a declarou.</li>
+</ul>
+<hr />
+</div>
+<div id="checklist-m8" class="section level2 hasAnchor" number="4.13">
+<h2><span class="header-section-number">4.13</span> Checklist e exercício do módulo<a href="modulo-8.html#checklist-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="checklist-de-toda-figura-publicada" class="section level3 hasAnchor" number="4.13.1">
+<h3><span class="header-section-number">4.13.1</span> Checklist de toda figura publicada<a href="modulo-8.html#checklist-de-toda-figura-publicada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ol style="list-style-type: decimal">
+<li>A figura foi gerada por código, e o código está no repositório?</li>
+<li>O dado que ela representa está no repositório, e o script o lê de lá?</li>
+<li>A figura foi desenhada no tamanho final, sem redução posterior?</li>
+<li>Os corpos de fonte atendem aos pisos no tamanho final?</li>
+<li>A paleta é segura para daltonismo, e cada grupo se distingue também sem cor?</li>
+<li>Com n ≤ 20, as observações individuais estão visíveis?</li>
+<li>A barra de erro está nomeada — DP, erro-padrão ou IC?</li>
+<li>O eixo começa em zero, ou o truncamento está declarado e justificado?</li>
+<li>Há alguma curva, suavização ou interpolação que não foi pedida?</li>
+<li>O n plotado por grupo confere com o n declarado nos métodos?</li>
+<li>Todo rótulo foi lido e localizado na fonte?</li>
+<li>O arquivo é vetorial?</li>
+<li>Se houve elemento de terceiro, a licença de cada um está registrada?</li>
+<li>Se houve imagem gerada por modelo de pixels, a legenda declara que ela não representa dados?</li>
+</ol>
+</div>
+<div id="exercício-2" class="section level3 hasAnchor" number="4.13.2">
+<h3><span class="header-section-number">4.13.2</span> Exercício<a href="modulo-8.html#exerc%C3%ADcio-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>Entregável:</strong> duas figuras da sua própria pesquisa, refeitas, com cinco artefatos:</p>
+<ul>
+<li><strong>Figura A, quantitativa:</strong> um gráfico seu que hoje é de barras com erro-padrão, refeito mostrando as observações individuais. Entregue as duas versões lado a lado e <strong>um parágrafo sobre o que a segunda revelou</strong> — se não revelou nada, diga isso; é um resultado.</li>
+<li><strong>Figura B, esquemática:</strong> um esquema seu, refeito em SVG, TikZ ou Mermaid, com o código-fonte.</li>
+<li>o script que gera a Figura A, lendo o dado de um arquivo, com o n impresso por grupo;</li>
+<li>o arquivo de procedência da Figura B, com a licença de cada elemento de terceiro;</li>
+<li>o resultado do seguinte teste, registrado: peça a um modelo o <strong>mesmo esquema da Figura B</strong> como imagem, num gerador de pixels. Conte quantos rótulos saíram ilegíveis ou errados, e quantos elementos estão anatomicamente ou topologicamente incorretos.</li>
+</ul>
+<p><strong>Critérios objetivos de aprovação:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Critério</th>
+<th>Limiar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Figura A gerada por script que lê o dado de arquivo</td>
+<td>sim</td>
+</tr>
+<tr class="even">
+<td>n impresso pelo script confere com o declarado</td>
+<td>sim</td>
+</tr>
+<tr class="odd">
+<td>Corpos de fonte no tamanho final acima dos pisos</td>
+<td>100 %</td>
+</tr>
+<tr class="even">
+<td>Figura B em formato vetorial, com código-fonte</td>
+<td>sim</td>
+</tr>
+<tr class="odd">
+<td>Licença de cada elemento de terceiro registrada</td>
+<td>100 %</td>
+</tr>
+<tr class="even">
+<td>Teste do gerador de pixels, com a contagem de erros</td>
+<td>registrado</td>
+</tr>
+</tbody>
+</table>
+<p>O último critério não pede que o resultado seja ruim. Pede que você o <strong>meça</strong>, na sua área e com o seu esquema, em vez de aceitar a afirmação deste capítulo. Se o resultado for bom, é um dado sobre a ferramenta na data em que você mediu — e continua não sendo reexecutável, auditável nem traduzível, que é o argumento de fato.</p>
+<p><strong>Prazo:</strong> início do Módulo <a href="https://go.hotmart.com/SEU-CODIGO" class="trancado-ref">9</a>. As figuras produzidas aqui são o material do próximo módulo, que inverte a pergunta: em vez de gerar com integridade, detectar quando o material alheio não a tem.</p>
+<hr />
+</div>
+</div>
+<div id="discussao-m8" class="section level2 hasAnchor" number="4.14">
+<h2><span class="header-section-number">4.14</span> Questões para discussão<a href="modulo-8.html#discussao-m8" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ol style="list-style-type: decimal">
+<li>A declaração de uso de IA não evitou a retratação da figura da <em>Frontiers</em>. Em que casos, então, declarar a procedência serve a alguma coisa? Que informação adicional a legenda precisaria trazer para que o leitor pudesse verificar o que vê?</li>
+<li>Reveja uma figura sua de barras com erro-padrão e refaça-a mostrando as observações individuais. Se a segunda versão não revelar nada, por que a barra continua sendo a representação escolhida no seu campo?</li>
+<li>Um esquema em código não pode conter um rótulo que você não escreveu. Que outras propriedades de verificabilidade se ganham ao trocar pixels por código — e em que ponto o custo de aprender a ferramenta deixa de compensar?</li>
+</ol>
+
+</div>
+</div>
+<h3>References</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-bik2016" class="csl-entry">
+Bik, E. M., Casadevall, A., &amp; Fang, F. C. (2016). <span>The Prevalence of Inappropriate Image Duplication in Biomedical Research Publications</span>. <em>mBio</em>, <em>7</em>. <a href="https://doi.org/10.1128/mBio.00809-16">https://doi.org/10.1128/mBio.00809-16</a>
+</div>
+<div id="ref-frontiers2024" class="csl-entry">
+Frontiers Editorial Office. (2024). <span>Retraction: Cellular functions of spermatogonial stem cells in relation to JAK/STAT signaling pathway</span>. <em>Frontiers in Cell and Developmental Biology</em>, <em>12</em>. <a href="https://doi.org/10.3389/fcell.2024.1386861">https://doi.org/10.3389/fcell.2024.1386861</a>
+</div>
+<div id="ref-guo2024" class="csl-entry">
+Guo, X., Dong, L., &amp; Hao, D. (2024). <span>RETRACTED: Cellular functions of spermatogonial stem cells in relation to JAK/STAT signaling pathway</span>. <em>Frontiers in Cell and Developmental Biology</em>, <em>11</em>. <a href="https://doi.org/10.3389/fcell.2023.1339390">https://doi.org/10.3389/fcell.2023.1339390</a>
+</div>
+<div id="ref-rougier2014" class="csl-entry">
+Rougier, N. P., Droettboom, M., &amp; Bourne, P. E. (2014). <span>Ten Simple Rules for Better Figures</span>. <em>PLoS Computational Biology</em>, <em>10</em>, e1003833. <a href="https://doi.org/10.1371/journal.pcbi.1003833">https://doi.org/10.1371/journal.pcbi.1003833</a>
+</div>
+<div id="ref-tufte1983" class="csl-entry">
+Tufte, E. R. (1983). <em>The Visual Display of Quantitative Information</em>. Graphics Press.
+</div>
+<div id="ref-weissgerber2015" class="csl-entry">
+Weissgerber, T. L., Milic, N. M., Winham, S. J., &amp; Garovic, V. D. (2015). <span>Beyond Bar and Line Graphs: Time for a New Data Presentation Paradigm</span>. <em>PLOS Biology</em>, <em>13</em>, e1002128. <a href="https://doi.org/10.1371/journal.pbio.1002128">https://doi.org/10.1371/journal.pbio.1002128</a>
+</div>
+<div id="ref-wilson2017" class="csl-entry">
+Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., &amp; Teal, T. K. (2017). <span>Good enough practices in scientific computing</span>. <em>PLOS Computational Biology</em>, <em>13</em>, e1005510. <a href="https://doi.org/10.1371/journal.pcbi.1005510">https://doi.org/10.1371/journal.pcbi.1005510</a>
+</div>
+<div id="ref-wong2011" class="csl-entry">
+Wong, B. (2011). <span>Points of view: Color blindness</span>. <em>Nature Methods</em>, <em>8</em>, 441–441. <a href="https://doi.org/10.1038/nmeth.1618">https://doi.org/10.1038/nmeth.1618</a>
+</div>
+</div>
+<!-- =====================================================================
+     Links comerciais e de redes, só na edição HTML.
+
+     TODOS OS ENDEREÇOS ABAIXO SÃO PLACEHOLDERS. Procure por "SEU-" neste
+     arquivo e troque os sete por endereços reais antes de publicar. Não há
+     nenhum outro lugar a mexer: este arquivo é a única fonte dos links.
+
+     Os glifos de marca vêm do Simple Icons (CC0 1.0, domínio público) e
+     entram sem alteração de forma, que é a condição das diretrizes de marca
+     das próprias plataformas para uso em link para a sua página lá. A
+     Hotmart não tem glifo no conjunto e recebeu um ícone genérico de
+     carrinho — desenhar a marca de memória sairia errado.
+
+     O bloco nasce com `hidden` e o script o move para dentro da barra
+     lateral. Se o script não rodar, ele simplesmente não aparece, em vez
+     de cair solto no fim da página.
+===================================================================== -->
+<div id="links-livro" class="links-livro" hidden>
+  <p class="links-titulo">Onde conseguir</p>
+  <a class="link-livro destaque" href="https://go.hotmart.com/SEU-CODIGO" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14.8l.03-.12.9-1.68h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49-1.75-.96-3.58 6.48H8.53L4.27 2H1v2h2l3.6 7.59-1.35 2.44c-.16.28-.25.61-.25.97 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.22-.1-.22-.2z"/></svg><span class="rotulo"><strong>Hotmart</strong><em>ebook em PDF e EPUB</em></span></a>
+  <a class="link-livro " href="https://www.amazon.com.br/dp/SEU-ASIN" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></svg><span class="rotulo"><strong>Amazon</strong><em>edição Kindle</em></span></a>
+  <a class="link-livro " href="https://www.udemy.com/course/SEU-CURSO/" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0L5.81 3.573v3.574l6.189-3.574 6.191 3.574V3.573zM5.81 10.148v8.144c0 1.85.589 3.243 1.741 4.234S10.177 24 11.973 24s3.269-.482 4.448-1.474c1.179-.991 1.768-2.439 1.768-4.314v-8.064h-3.242v7.85c0 2.036-1.509 3.055-2.948 3.055-1.428 0-2.947-.991-2.947-3.027v-7.878z"/></svg><span class="rotulo"><strong>Udemy</strong><em>curso em vídeo</em></span></a>
+  <a class="link-livro " href="https://github.com/SEU-USUARIO/curso-ai" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="rotulo"><strong>GitHub</strong><em>fontes, scripts e errata</em></span></a>
+  <p class="links-titulo">Acompanhe</p>
+  <div class="links-redes">
+    <a href="https://www.youtube.com/@SEU-CANAL/shorts" target="_blank" rel="noopener noreferrer" title="YouTube Shorts" aria-label="YouTube Shorts"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z"/></svg></a>
+    <a href="https://www.tiktok.com/@SEU-PERFIL" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a href="https://www.instagram.com/ia_para_pesquisa/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+  </div>
+</div>
+
+<script>
+/* "em breve" nos links que ainda são placeholder.
+ *
+ * Enquanto o endereço tiver "SEU-" — SEU-CODIGO, SEU-ASIN, SEU-PERFIL —, o
+ * destino não existe e clicar leva a uma página de erro. Em vez de manter
+ * uma lista de quais já estão no ar, o próprio endereço decide: trocado o
+ * placeholder pelo link real, o selo some sozinho e o link volta a ser
+ * clicável. Sem isso, alguém vai publicar o livro e esquecer de tirar o
+ * "em breve" de um dos sete.
+ */
+function marcaEmBreve(raiz) {
+  var links = raiz.querySelectorAll('a[href*="SEU-"]');
+  Array.prototype.forEach.call(links, function (a) {
+    a.classList.add("em-breve");
+    a.setAttribute("aria-disabled", "true");
+    a.removeAttribute("target");
+    var titulo = a.getAttribute("title") || a.getAttribute("aria-label") || "";
+    a.setAttribute("title", titulo ? titulo + " — em breve" : "em breve");
+    var onde = a.querySelector(".rotulo") || a.querySelector("span");
+    if (onde && onde.children.length) {
+      var selo = document.createElement("span");
+      selo.className = "selo-breve";
+      selo.textContent = "em breve";
+      onde.appendChild(selo);
+    }
+    a.addEventListener("click", function (e) { e.preventDefault(); });
+  });
+}
+
+(function () {
+  var bloco = document.getElementById("links-livro");
+  var sumario = document.querySelector(".book-summary ul.summary");
+  if (!bloco || !sumario) return;
+  var item = document.createElement("li");
+  item.className = "links-livro-item";
+  item.appendChild(bloco);
+  bloco.hidden = false;
+  sumario.appendChild(item);
+  marcaEmBreve(bloco);
+})();
+</script>
+<!-- Sumário completo, com os capítulos da Extended trancados
+     NA POSIÇÃO CERTA. Os capítulos liberados não são consecutivos (1, 2, 4, 8):
+     inserir os ausentes no lugar deles faz o buraco aparecer onde ele existe —
+     o leitor vê 3, 5, 6, 7 trancados entre os que leu, em vez de uma lista no
+     rodapé. Sumário completo é recomendação de marketing/02-hotmart.md: é o
+     argumento de venda mais forte que o livro tem. -->
+<style>
+.summary li.trancado > a { opacity: .6; font-style: italic; }
+.summary li.trancado > a::after { content: " \01F512"; font-style: normal;
+  font-size: .85em; }
+a.trancado-ref::after { content: " \01F512"; font-size: .8em; opacity: .6; }
+.em-breve { opacity: .55; cursor: not-allowed; text-decoration: none !important; }
+.em-breve::after { content: " (em breve)"; font-size: .85em; }
+.botao-extended { display: inline-block; padding: .7em 1.4em; margin: 1em 0;
+  border-radius: 6px; background: #1b6ac9; color: #fff !important;
+  text-decoration: none !important; font-weight: 600; }
+</style>
+<script>
+(function () {
+  var sumario = document.querySelector(".book-summary ul.summary");
+  if (!sumario) return;
+  var caps = [{n:"3",t:"Planejamento Experimental Assistido por IA"},{n:"5",t:"Hipóteses Biológicas e Resolução de Problemas"},{n:"6",t:"Vieses, Biossegurança e Governança de Dados"},{n:"7",t:"Revisão Crítica, Detecção de Alucinação e Revisão Adversarial com Humano no Circuito"},{n:"9",t:"Detecção de IA, Fraude e Inconsistência"},{n:"10",t:"Bioestatística Assistida por IA: o Modelo Escreve o Código, o Código Faz a Conta"},{n:"11",t:"Agentes de Código e Automação de Fluxos em Bioinformática"},{n:"12",t:"Redação Científica e Revisão de Manuscrito Assistidas por IA"},{n:"13",t:"Submissão de Projetos e Financiamento Assistidas por IA"},{n:"14",t:"Integração em Fluxo de Trabalho Real (Capstone)"}];
+
+  function itemTrancado(rotulo) {
+    var li = document.createElement("li");
+    li.className = "chapter trancado";
+    var a = document.createElement("a");
+    a.href = "https://go.hotmart.com/SEU-CODIGO";
+    a.title = "Disponível na edição Extended";
+    a.textContent = rotulo;
+    li.appendChild(a);
+    return li;
+  }
+
+  // Mapeia os capítulos que ESTÃO no sumário, pelo número no data-path.
+  function presentes() {
+    var out = [];
+    var lis = sumario.querySelectorAll("li.chapter[data-path]");
+    Array.prototype.forEach.call(lis, function (li) {
+      var m = /modulo-(\d+)\.html/.exec(li.getAttribute("data-path") || "");
+      if (m) out.push({ n: parseInt(m[1], 10), li: li });
+    });
+    return out;
+  }
+
+  caps.forEach(function (c) {
+    var li = itemTrancado(c.n + " " + c.t);
+    var depois = null;
+    presentes().forEach(function (p) {
+      if (depois === null && p.n > c.n) depois = p.li;
+    });
+    if (depois) {
+      sumario.insertBefore(li, depois);
+    } else {
+      // Nenhum capítulo com número maior: entra antes do primeiro pós-textual
+      // (Referências, Continue na edição Extended), e não no fim de tudo.
+      var pos = sumario.querySelector('li.chapter[data-path="referencias.html"]')
+             || sumario.querySelector('li.chapter[data-path="extended.html"]');
+      if (pos) { sumario.insertBefore(li, pos); } else { sumario.appendChild(li); }
+    }
+  });
+
+  // Os apêndices vêm DEPOIS do último capítulo e ANTES do pós-textual, que é
+  // onde eles ficam no livro. Com appendChild eles caíam no fim de tudo, atrás
+  // de Referências e do capítulo de saída.
+  var posTextual = sumario.querySelector('li.chapter[data-path="referencias.html"]')
+                || sumario.querySelector('li.chapter[data-path="extended.html"]');
+  // Enquanto o endereço da Extended for placeholder, os links no texto e no
+  // sumário levariam a uma página de erro. Mesma solução de
+  // ferramentas/links.js: o próprio endereço decide. Trocado o placeholder,
+  // o selo some sozinho.
+  if (/SEU-/.test("https://go.hotmart.com/SEU-CODIGO")) {
+    var mortos = document.querySelectorAll('a[href*="SEU-"]');
+    Array.prototype.forEach.call(mortos, function (a) {
+      a.classList.add("em-breve");
+      a.setAttribute("aria-disabled", "true");
+      a.setAttribute("title", "Edição Extended — em breve");
+      a.removeAttribute("target");
+      a.addEventListener("click", function (e) { e.preventDefault(); });
+    });
+  }
+
+  [["A", "Normativas: CAPES, CNPq, LGPD e editoras"],
+   ["B", "Checklists de todos os módulos"]].forEach(function (par) {
+    var li = itemTrancado("Apêndice " + par[0] + " " + par[1]);
+    if (posTextual) { sumario.insertBefore(li, posTextual); }
+    else { sumario.appendChild(li); }
+  });
+})();
+</script>
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="modulo-4.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="extended.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": false,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+<script src="libs/extras/gitbook-extras.js"></script>
+</body>
+
+</html>

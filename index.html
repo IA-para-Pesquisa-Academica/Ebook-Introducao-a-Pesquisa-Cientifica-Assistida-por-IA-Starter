@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xml:lang="pt-BR">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Introdução à Pesquisa Científica Assistida por IA — Starter</title>
+  <meta name="description" content="Um curso em forma de livro sobre uso auditável de modelos de linguagem em pesquisa experimental: engenharia de processo, reprodutibilidade e auditoria científica. Serve de base para treinamentos e disciplinas sobre uso responsável de IA no contexto acadêmico." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Introdução à Pesquisa Científica Assistida por IA — Starter" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Um curso em forma de livro sobre uso auditável de modelos de linguagem em pesquisa experimental: engenharia de processo, reprodutibilidade e auditoria científica. Serve de base para treinamentos e disciplinas sobre uso responsável de IA no contexto acadêmico." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Introdução à Pesquisa Científica Assistida por IA — Starter" />
+  
+  <meta name="twitter:description" content="Um curso em forma de livro sobre uso auditável de modelos de linguagem em pesquisa experimental: engenharia de processo, reprodutibilidade e auditoria científica. Serve de base para treinamentos e disciplinas sobre uso responsável de IA no contexto acadêmico." />
+  
+
+<meta name="author" content="Frederico Schmitt Kremer" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+
+<link rel="next" href="modulo-1.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="libs/fuse/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="alternate icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="favicon-180.png">
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Introdução à Pesquisa Científica Assistida por IA — Starter</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Prefácio</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#como-este-livro-est%C3%A1-organizado"><i class="fa fa-check"></i>Como este livro está organizado</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#reprodutibilidade-deste-livro"><i class="fa fa-check"></i>Reprodutibilidade deste livro</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#verifica%C3%A7%C3%A3o-de-refer%C3%AAncias"><i class="fa fa-check"></i>Verificação de referências</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#declara%C3%A7%C3%A3o-de-uso-de-intelig%C3%AAncia-artificial"><i class="fa fa-check"></i>Declaração de uso de inteligência artificial</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#aviso-de-escopo"><i class="fa fa-check"></i>Aviso de escopo</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="modulo-1.html"><a href="modulo-1.html"><i class="fa fa-check"></i><b>1</b> Fundamentos de LLMs Aplicados à Bancada e Engenharia de Prompt</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="modulo-1.html"><a href="modulo-1.html#objetivos-m1"><i class="fa fa-check"></i><b>1.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="1.2" data-path="modulo-1.html"><a href="modulo-1.html#historia-m1"><i class="fa fa-check"></i><b>1.2</b> De onde isso veio: uma história curta, e por que ela importa</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="modulo-1.html"><a href="modulo-1.html#o-que-e-ia-m1"><i class="fa fa-check"></i><b>1.2.1</b> O que “inteligência artificial” quer dizer</a></li>
+<li class="chapter" data-level="1.2.2" data-path="modulo-1.html"><a href="modulo-1.html#escopo-ia-m1"><i class="fa fa-check"></i><b>1.2.2</b> O aviso de escopo que a Figura @ref(fig:fig-robo-m1) exige</a></li>
+<li class="chapter" data-level="1.2.3" data-path="modulo-1.html"><a href="modulo-1.html#inteligencia-m1"><i class="fa fa-check"></i><b>1.2.3</b> O que “inteligência” quer dizer, antes de “artificial”</a></li>
+<li class="chapter" data-level="1.2.4" data-path="modulo-1.html"><a href="modulo-1.html#paradigmas-m1"><i class="fa fa-check"></i><b>1.2.4</b> Dois paradigmas: a regra escrita e o padrão estimado</a></li>
+<li class="chapter" data-level="1.2.5" data-path="modulo-1.html"><a href="modulo-1.html#shannon-m1"><i class="fa fa-check"></i><b>1.2.5</b> 1948: a conta que liga prever a comprimir</a></li>
+<li class="chapter" data-level="1.2.6" data-path="modulo-1.html"><a href="modulo-1.html#hmm-m1"><i class="fa fa-check"></i><b>1.2.6</b> O modelo oculto de Markov, que você provavelmente já usou</a></li>
+<li class="chapter" data-level="1.2.7" data-path="modulo-1.html"><a href="modulo-1.html#ml-classico-m1"><i class="fa fa-check"></i><b>1.2.7</b> O aprendizado de máquina que dominou os anos 1990 e 2000</a></li>
+<li class="chapter" data-level="1.2.8" data-path="modulo-1.html"><a href="modulo-1.html#primeiro-inverno-m1"><i class="fa fa-check"></i><b>1.2.8</b> 1943 a 1969: o neurônio artificial e o primeiro inverno</a></li>
+<li class="chapter" data-level="1.2.9" data-path="modulo-1.html"><a href="modulo-1.html#retropropagacao-m1"><i class="fa fa-check"></i><b>1.2.9</b> 1986: retropropagação, e o problema que ainda não era de algoritmo</a></li>
+<li class="chapter" data-level="1.2.10" data-path="modulo-1.html"><a href="modulo-1.html#tres-ingredientes-m1"><i class="fa fa-check"></i><b>1.2.10</b> 2006 a 2012: três coisas que chegaram juntas</a></li>
+<li class="chapter" data-level="1.2.11" data-path="modulo-1.html"><a href="modulo-1.html#pessoas-m1"><i class="fa fa-check"></i><b>1.2.11</b> As pessoas: Hinton, LeCun e Bengio</a></li>
+<li class="chapter" data-level="1.2.12" data-path="modulo-1.html"><a href="modulo-1.html#para-linguagem-m1"><i class="fa fa-check"></i><b>1.2.12</b> De imagem para linguagem</a></li>
+<li class="chapter" data-level="1.2.13" data-path="modulo-1.html"><a href="modulo-1.html#alphafold-m1"><i class="fa fa-check"></i><b>1.2.13</b> Um contraponto da sua área: AlphaFold</a></li>
+<li class="chapter" data-level="1.2.14" data-path="modulo-1.html"><a href="modulo-1.html#linha-tempo-m1"><i class="fa fa-check"></i><b>1.2.14</b> Linha do tempo</a></li>
+<li class="chapter" data-level="1.2.15" data-path="modulo-1.html"><a href="modulo-1.html#historia-sintese-m1"><i class="fa fa-check"></i><b>1.2.15</b> O que a história explica sobre o que você vai observar</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="modulo-1.html"><a href="modulo-1.html#vocabulario-m1"><i class="fa fa-check"></i><b>1.3</b> O vocabulário mínimo: cinco palavras que não são sinônimos</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="modulo-1.html"><a href="modulo-1.html#llm-m1"><i class="fa fa-check"></i><b>1.3.1</b> Modelo de linguagem</a></li>
+<li class="chapter" data-level="1.3.2" data-path="modulo-1.html"><a href="modulo-1.html#agente-m1"><i class="fa fa-check"></i><b>1.3.2</b> Agente</a></li>
+<li class="chapter" data-level="1.3.3" data-path="modulo-1.html"><a href="modulo-1.html#rag-m1"><i class="fa fa-check"></i><b>1.3.3</b> RAG: busca antes de responder</a></li>
+<li class="chapter" data-level="1.3.4" data-path="modulo-1.html"><a href="modulo-1.html#tipos-memoria-m1"><i class="fa fa-check"></i><b>1.3.4</b> Memória: três coisas com o mesmo nome</a></li>
+<li class="chapter" data-level="1.3.5" data-path="modulo-1.html"><a href="modulo-1.html#mcp-m1"><i class="fa fa-check"></i><b>1.3.5</b> MCP: por onde os dados saem</a></li>
+<li class="chapter" data-level="1.3.6" data-path="modulo-1.html"><a href="modulo-1.html#vocabulario-sintese-m1"><i class="fa fa-check"></i><b>1.3.6</b> O que isso muda na prática</a></li>
+</ul></li>
+<li class="chapter" data-level="1.4" data-path="modulo-1.html"><a href="modulo-1.html#percurso-m1"><i class="fa fa-check"></i><b>1.4</b> O percurso entre o prompt e a resposta</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="modulo-1.html"><a href="modulo-1.html#tokenizacao-m1"><i class="fa fa-check"></i><b>1.4.1</b> Tokenização e a cegueira posicional a caracteres</a></li>
+<li class="chapter" data-level="1.4.2" data-path="modulo-1.html"><a href="modulo-1.html#contexto-m1"><i class="fa fa-check"></i><b>1.4.2</b> Janela de contexto e degradação posicional</a></li>
+<li class="chapter" data-level="1.4.3" data-path="modulo-1.html"><a href="modulo-1.html#amostragem-m1"><i class="fa fa-check"></i><b>1.4.3</b> Amostragem: temperatura e truncamento de cauda</a></li>
+<li class="chapter" data-level="1.4.4" data-path="modulo-1.html"><a href="modulo-1.html#autorregressivo-m1"><i class="fa fa-check"></i><b>1.4.4</b> Geração autorregressiva: uma palavra por vez, sem volta</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="modulo-1.html"><a href="modulo-1.html#raciocinio-m1"><i class="fa fa-check"></i><b>1.5</b> Estratégias de raciocínio</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="modulo-1.html"><a href="modulo-1.html#cot-m1"><i class="fa fa-check"></i><b>1.5.1</b> Cadeia de pensamento</a></li>
+<li class="chapter" data-level="1.5.2" data-path="modulo-1.html"><a href="modulo-1.html#autoconsistencia-m1"><i class="fa fa-check"></i><b>1.5.2</b> Autoconsistência</a></li>
+<li class="chapter" data-level="1.5.3" data-path="modulo-1.html"><a href="modulo-1.html#react-m1"><i class="fa fa-check"></i><b>1.5.3</b> Raciocínio com ação</a></li>
+<li class="chapter" data-level="1.5.4" data-path="modulo-1.html"><a href="modulo-1.html#tot-m1"><i class="fa fa-check"></i><b>1.5.4</b> Árvore de pensamentos</a></li>
+<li class="chapter" data-level="1.5.5" data-path="modulo-1.html"><a href="modulo-1.html#raciocinio-produto-m1"><i class="fa fa-check"></i><b>1.5.5</b> Raciocínio estendido como produto</a></li>
+<li class="chapter" data-level="1.5.6" data-path="modulo-1.html"><a href="modulo-1.html#fidelidade-m1"><i class="fa fa-check"></i><b>1.5.6</b> A ressalva que vale mais do que todas as estratégias</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="modulo-1.html"><a href="modulo-1.html#eficiencia-m1"><i class="fa fa-check"></i><b>1.6</b> Por que dois modelos com o mesmo nome não se comportam igual</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="modulo-1.html"><a href="modulo-1.html#destilacao-m1"><i class="fa fa-check"></i><b>1.6.1</b> Destilação</a></li>
+<li class="chapter" data-level="1.6.2" data-path="modulo-1.html"><a href="modulo-1.html#moe-m1"><i class="fa fa-check"></i><b>1.6.2</b> Mistura de especialistas</a></li>
+<li class="chapter" data-level="1.6.3" data-path="modulo-1.html"><a href="modulo-1.html#quantizacao-m1"><i class="fa fa-check"></i><b>1.6.3</b> Quantização</a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="modulo-1.html"><a href="modulo-1.html#memoria-m1"><i class="fa fa-check"></i><b>1.7</b> Memória paramétrica e evidência recuperada</a></li>
+<li class="chapter" data-level="1.8" data-path="modulo-1.html"><a href="modulo-1.html#classes-m1"><i class="fa fa-check"></i><b>1.8</b> Três classes de verificação</a></li>
+<li class="chapter" data-level="1.9" data-path="modulo-1.html"><a href="modulo-1.html#falhas-m1"><i class="fa fa-check"></i><b>1.9</b> Quatro modos de falha</a>
+<ul>
+<li class="chapter" data-level="1.9.1" data-path="modulo-1.html"><a href="modulo-1.html#alucinacao-m1"><i class="fa fa-check"></i><b>1.9.1</b> Alucinação</a></li>
+<li class="chapter" data-level="1.9.2" data-path="modulo-1.html"><a href="modulo-1.html#bajulacao-m1"><i class="fa fa-check"></i><b>1.9.2</b> Bajulação (<em>sycophancy</em>)</a></li>
+<li class="chapter" data-level="1.9.3" data-path="modulo-1.html"><a href="modulo-1.html#aritmetico-m1"><i class="fa fa-check"></i><b>1.9.3</b> Erro aritmético silencioso</a></li>
+<li class="chapter" data-level="1.9.4" data-path="modulo-1.html"><a href="modulo-1.html#viesliteratura-m1"><i class="fa fa-check"></i><b>1.9.4</b> Viés de literatura</a></li>
+</ul></li>
+<li class="chapter" data-level="1.10" data-path="modulo-1.html"><a href="modulo-1.html#bajulacao-detalhe-m1"><i class="fa fa-check"></i><b>1.10</b> Bajulação: mecanismo, sinais e contramedidas</a>
+<ul>
+<li class="chapter" data-level="1.10.1" data-path="modulo-1.html"><a href="modulo-1.html#mecanismo-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.1</b> Por que o modelo tende a concordar</a></li>
+<li class="chapter" data-level="1.10.2" data-path="modulo-1.html"><a href="modulo-1.html#sinais-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.2</b> Sete sinais de bajulação em saída técnica</a></li>
+<li class="chapter" data-level="1.10.3" data-path="modulo-1.html"><a href="modulo-1.html#contramedidas-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.3</b> Cinco contramedidas, com o que cada uma mede</a></li>
+<li class="chapter" data-level="1.10.4" data-path="modulo-1.html"><a href="modulo-1.html#limites-bajulacao-m1"><i class="fa fa-check"></i><b>1.10.4</b> O que as contramedidas não resolvem</a></li>
+</ul></li>
+<li class="chapter" data-level="1.11" data-path="modulo-1.html"><a href="modulo-1.html#prompt-m1"><i class="fa fa-check"></i><b>1.11</b> Anatomia de um prompt de bancada</a></li>
+<li class="chapter" data-level="1.12" data-path="modulo-1.html"><a href="modulo-1.html#ddct-m1"><i class="fa fa-check"></i><b>1.12</b> Estudo de caso: quantificação relativa por RT-qPCR</a>
+<ul>
+<li class="chapter" data-level="1.12.1" data-path="modulo-1.html"><a href="modulo-1.html#replicatas-m1"><i class="fa fa-check"></i><b>1.12.1</b> Replicata biológica e replicata técnica</a></li>
+<li class="chapter" data-level="1.12.2" data-path="modulo-1.html"><a href="modulo-1.html#livak-m1"><i class="fa fa-check"></i><b>1.12.2</b> O método <span class="math inline">\(2^{-\Delta\Delta C_t}\)</span> e sua premissa</a></li>
+<li class="chapter" data-level="1.12.3" data-path="modulo-1.html"><a href="modulo-1.html#armadilha-ddct-m1"><i class="fa fa-check"></i><b>1.12.3</b> A armadilha embutida no prompt</a></li>
+</ul></li>
+<li class="chapter" data-level="1.13" data-path="modulo-1.html"><a href="modulo-1.html#estequiometria-m1"><i class="fa fa-check"></i><b>1.13</b> Estudo de caso: estequiometria de uma placa de dose-resposta</a></li>
+<li class="chapter" data-level="1.14" data-path="modulo-1.html"><a href="modulo-1.html#figuras-m1"><i class="fa fa-check"></i><b>1.14</b> Integridade visual e estatística: antes e depois</a></li>
+<li class="chapter" data-level="1.15" data-path="modulo-1.html"><a href="modulo-1.html#caderno-m1"><i class="fa fa-check"></i><b>1.15</b> O caderno de prompts</a>
+<ul>
+<li class="chapter" data-level="1.15.1" data-path="modulo-1.html"><a href="modulo-1.html#grade-m1"><i class="fa fa-check"></i><b>1.15.1</b> Grade de comparação entre plataformas</a></li>
+</ul></li>
+<li class="chapter" data-level="1.16" data-path="modulo-1.html"><a href="modulo-1.html#lembrar-m1"><i class="fa fa-check"></i><b>1.16</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="1.17" data-path="modulo-1.html"><a href="modulo-1.html#checklist-m1"><i class="fa fa-check"></i><b>1.17</b> Checklist de verificação e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="1.17.1" data-path="modulo-1.html"><a href="modulo-1.html#checklist-aplic%C3%A1vel-a-qualquer-sa%C3%ADda-de-qualquer-modelo"><i class="fa fa-check"></i><b>1.17.1</b> Checklist aplicável a qualquer saída de qualquer modelo</a></li>
+<li class="chapter" data-level="1.17.2" data-path="modulo-1.html"><a href="modulo-1.html#exerc%C3%ADcio-e-crit%C3%A9rios-de-aprova%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>1.17.2</b> Exercício e critérios de aprovação</a></li>
+</ul></li>
+<li class="chapter" data-level="1.18" data-path="modulo-1.html"><a href="modulo-1.html#discussao-m1"><i class="fa fa-check"></i><b>1.18</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="modulo-2.html"><a href="modulo-2.html"><i class="fa fa-check"></i><b>2</b> Busca Bibliográfica, Revisão Sistemática Assistida por IA e Patentes</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="modulo-2.html"><a href="modulo-2.html#objetivos-m2"><i class="fa fa-check"></i><b>2.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="2.2" data-path="modulo-2.html"><a href="modulo-2.html#custo-m2"><i class="fa fa-check"></i><b>2.2</b> Por que esta é a etapa em que a IA erra mais caro</a></li>
+<li class="chapter" data-level="2.3" data-path="modulo-2.html"><a href="modulo-2.html#pergunta-m2"><i class="fa fa-check"></i><b>2.3</b> A pergunta antes da busca</a></li>
+<li class="chapter" data-level="2.4" data-path="modulo-2.html"><a href="modulo-2.html#string-m2"><i class="fa fa-check"></i><b>2.4</b> A string booleana é um artefato versionado</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="modulo-2.html"><a href="modulo-2.html#vocabulario-m2"><i class="fa fa-check"></i><b>2.4.1</b> Vocabulário controlado e texto livre</a></li>
+<li class="chapter" data-level="2.4.2" data-path="modulo-2.html"><a href="modulo-2.html#precedencia-m2"><i class="fa fa-check"></i><b>2.4.2</b> O erro de precedência, que não dá erro</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="modulo-2.html"><a href="modulo-2.html#bases-m2"><i class="fa fa-check"></i><b>2.5</b> Mais de uma base, e o log que torna isso auditável</a></li>
+<li class="chapter" data-level="2.6" data-path="modulo-2.html"><a href="modulo-2.html#dedup-m2"><i class="fa fa-check"></i><b>2.6</b> Deduplicação: onde a contagem começa a escorregar</a></li>
+<li class="chapter" data-level="2.7" data-path="modulo-2.html"><a href="modulo-2.html#prisma-m2"><i class="fa fa-check"></i><b>2.7</b> O fluxo PRISMA 2020: contagens que precisam fechar</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="modulo-2.html"><a href="modulo-2.html#nao-fecha-m2"><i class="fa fa-check"></i><b>2.7.1</b> Quando as contagens não fecham</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="modulo-2.html"><a href="modulo-2.html#kappa-m2"><i class="fa fa-check"></i><b>2.8</b> Concordância entre revisores: por que a porcentagem engana</a></li>
+<li class="chapter" data-level="2.9" data-path="modulo-2.html"><a href="modulo-2.html#triagem-m2"><i class="fa fa-check"></i><b>2.9</b> Triagem assistida: o que o aprendizado de máquina garante</a></li>
+<li class="chapter" data-level="2.10" data-path="modulo-2.html"><a href="modulo-2.html#extracao-m2"><i class="fa fa-check"></i><b>2.10</b> Extração com citação literal obrigatória</a></li>
+<li class="chapter" data-level="2.11" data-path="modulo-2.html"><a href="modulo-2.html#patentes-m2"><i class="fa fa-check"></i><b>2.11</b> Patentes: o que o pesquisador de bancada precisa saber</a></li>
+<li class="chapter" data-level="2.12" data-path="modulo-2.html"><a href="modulo-2.html#alucinacao-m2"><i class="fa fa-check"></i><b>2.12</b> O protocolo de três etapas para toda referência</a></li>
+<li class="chapter" data-level="2.13" data-path="modulo-2.html"><a href="modulo-2.html#lembrar-m2"><i class="fa fa-check"></i><b>2.13</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="2.14" data-path="modulo-2.html"><a href="modulo-2.html#checklist-m2"><i class="fa fa-check"></i><b>2.14</b> Checklist e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="2.14.1" data-path="modulo-2.html"><a href="modulo-2.html#checklist-da-busca"><i class="fa fa-check"></i><b>2.14.1</b> Checklist da busca</a></li>
+<li class="chapter" data-level="2.14.2" data-path="modulo-2.html"><a href="modulo-2.html#exerc%C3%ADcio"><i class="fa fa-check"></i><b>2.14.2</b> Exercício</a></li>
+</ul></li>
+<li class="chapter" data-level="2.15" data-path="modulo-2.html"><a href="modulo-2.html#discussao-m2"><i class="fa fa-check"></i><b>2.15</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="modulo-4.html"><a href="modulo-4.html"><i class="fa fa-check"></i><b>3</b> Automação de Cálculos e Análise de Dados de Bancada</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="modulo-4.html"><a href="modulo-4.html#objetivos-m4"><i class="fa fa-check"></i><b>3.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="3.2" data-path="modulo-4.html"><a href="modulo-4.html#regra-m4"><i class="fa fa-check"></i><b>3.2</b> A regra que organiza o módulo</a></li>
+<li class="chapter" data-level="3.3" data-path="modulo-4.html"><a href="modulo-4.html#unidades-m4"><i class="fa fa-check"></i><b>3.3</b> Unidades e diluições: a conferência que o código faz por você</a></li>
+<li class="chapter" data-level="3.4" data-path="modulo-4.html"><a href="modulo-4.html#curva-m4"><i class="fa fa-check"></i><b>3.4</b> Curva padrão: o número que o software devolve sem reclamar</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="modulo-4.html"><a href="modulo-4.html#interpolacao-m4"><i class="fa fa-check"></i><b>3.4.1</b> A interpolação, e a armadilha</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="modulo-4.html"><a href="modulo-4.html#lognormal-m4"><i class="fa fa-check"></i><b>3.5</b> Dados log-normais e valores censurados</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="modulo-4.html"><a href="modulo-4.html#censura-m4"><i class="fa fa-check"></i><b>3.5.1</b> Os dois títulos no limite</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="modulo-4.html"><a href="modulo-4.html#script-m4"><i class="fa fa-check"></i><b>3.6</b> O script como artefato do projeto</a></li>
+<li class="chapter" data-level="3.7" data-path="modulo-4.html"><a href="modulo-4.html#lembrar-m4"><i class="fa fa-check"></i><b>3.7</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="3.8" data-path="modulo-4.html"><a href="modulo-4.html#checklist-m4"><i class="fa fa-check"></i><b>3.8</b> Checklist e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="3.8.1" data-path="modulo-4.html"><a href="modulo-4.html#checklist-de-um-c%C3%A1lculo-de-bancada"><i class="fa fa-check"></i><b>3.8.1</b> Checklist de um cálculo de bancada</a></li>
+<li class="chapter" data-level="3.8.2" data-path="modulo-4.html"><a href="modulo-4.html#exerc%C3%ADcio-1"><i class="fa fa-check"></i><b>3.8.2</b> Exercício</a></li>
+</ul></li>
+<li class="chapter" data-level="3.9" data-path="modulo-4.html"><a href="modulo-4.html#discussao-m4"><i class="fa fa-check"></i><b>3.9</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modulo-8.html"><a href="modulo-8.html"><i class="fa fa-check"></i><b>4</b> Figuras Científicas Assistidas por IA</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modulo-8.html"><a href="modulo-8.html#objetivos-m8"><i class="fa fa-check"></i><b>4.1</b> Objetivos e pré-requisitos</a></li>
+<li class="chapter" data-level="4.2" data-path="modulo-8.html"><a href="modulo-8.html#frontiers-m8"><i class="fa fa-check"></i><b>4.2</b> O caso que fixou a questão</a></li>
+<li class="chapter" data-level="4.3" data-path="modulo-8.html"><a href="modulo-8.html#pixels-codigo-m8"><i class="fa fa-check"></i><b>4.3</b> A distinção que organiza o módulo</a></li>
+<li class="chapter" data-level="4.4" data-path="modulo-8.html"><a href="modulo-8.html#alucinacao-figura-m8"><i class="fa fa-check"></i><b>4.4</b> Os quatro modos de alucinação em figura</a></li>
+<li class="chapter" data-level="4.5" data-path="modulo-8.html"><a href="modulo-8.html#legibilidade-m8"><i class="fa fa-check"></i><b>4.5</b> Legibilidade é um número, não uma impressão</a></li>
+<li class="chapter" data-level="4.6" data-path="modulo-8.html"><a href="modulo-8.html#barras-pontos-m8"><i class="fa fa-check"></i><b>4.6</b> O gráfico é um argumento: barras contra pontos</a></li>
+<li class="chapter" data-level="4.7" data-path="modulo-8.html"><a href="modulo-8.html#ferramentas-m8"><i class="fa fa-check"></i><b>4.7</b> Ferramentas de gráfico: o que muda e o que não muda</a></li>
+<li class="chapter" data-level="4.8" data-path="modulo-8.html"><a href="modulo-8.html#vetorial-m8"><i class="fa fa-check"></i><b>4.8</b> Esquemas e diagramas: peça o código vetorial</a></li>
+<li class="chapter" data-level="4.9" data-path="modulo-8.html"><a href="modulo-8.html#biorender-m8"><i class="fa fa-check"></i><b>4.9</b> Alternativas abertas ao BioRender</a></li>
+<li class="chapter" data-level="4.10" data-path="modulo-8.html"><a href="modulo-8.html#pixels-ok-m8"><i class="fa fa-check"></i><b>4.10</b> Quando um modelo de pixels é aceitável</a></li>
+<li class="chapter" data-level="4.11" data-path="modulo-8.html"><a href="modulo-8.html#integridade-m8"><i class="fa fa-check"></i><b>4.11</b> Integridade de imagem: o que a figura não pode esconder</a></li>
+<li class="chapter" data-level="4.12" data-path="modulo-8.html"><a href="modulo-8.html#lembrar-m8"><i class="fa fa-check"></i><b>4.12</b> O que você precisa lembrar</a></li>
+<li class="chapter" data-level="4.13" data-path="modulo-8.html"><a href="modulo-8.html#checklist-m8"><i class="fa fa-check"></i><b>4.13</b> Checklist e exercício do módulo</a>
+<ul>
+<li class="chapter" data-level="4.13.1" data-path="modulo-8.html"><a href="modulo-8.html#checklist-de-toda-figura-publicada"><i class="fa fa-check"></i><b>4.13.1</b> Checklist de toda figura publicada</a></li>
+<li class="chapter" data-level="4.13.2" data-path="modulo-8.html"><a href="modulo-8.html#exerc%C3%ADcio-2"><i class="fa fa-check"></i><b>4.13.2</b> Exercício</a></li>
+</ul></li>
+<li class="chapter" data-level="4.14" data-path="modulo-8.html"><a href="modulo-8.html#discussao-m8"><i class="fa fa-check"></i><b>4.14</b> Questões para discussão</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="extended.html"><a href="extended.html"><i class="fa fa-check"></i><b>5</b> Continue na edição Extended</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="extended.html"><a href="extended.html#o-que-n%C3%A3o-muda-entre-as-duas"><i class="fa fa-check"></i><b>5.1</b> O que não muda entre as duas</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="referencias.html"><a href="referencias.html"><i class="fa fa-check"></i>Referências</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Introdução à Pesquisa Científica Assistida por IA — Starter</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="header">
+<h1 class="title">Introdução à Pesquisa Científica Assistida por IA — Starter</h1>
+<h2 class="subtitle"><em>Edição Starter: 4 capítulos completos, abertos</em></h2>
+<p class="author"><em>Frederico Schmitt Kremer</em></p>
+<p class="date"><em>25 de Dezembro de 2026</em></p>
+</div>
+<div id="prefácio" class="section level1 unnumbered hasAnchor">
+<h1>Prefácio<a href="index.html#pref%C3%A1cio" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p class="capa-inicial">
+<img src="capa.png" alt="Capa de Introdução à Pesquisa Científica Assistida por IA" />
+</p>
+<p>Este livro <strong>é</strong> o curso. Não existe material de apoio em outro lugar, nem aula gravada que complete o que falta aqui: os quatorze capítulos, os dois apêndices e os scripts que compilam o volume inteiro são o conteúdo completo, dimensionado em cerca de cinquenta horas de trabalho para quem fizer os exercícios de cada módulo. É dirigido a pesquisadores, pós-graduandos, bolsistas e técnicos nas ciências da vida e da saúde.</p>
+<p>Foi escrito também para ser reaproveitado por quem ensina. Cada capítulo traz objetivos, pré-requisitos, estudos de caso com dados concretos, checklist e critérios objetivos de avaliação — a estrutura mínima de um plano de ensino. Quem coordena um programa de pós-graduação, uma disciplina de integridade em pesquisa ou um treinamento interno de laboratório pode adotá-lo como livro-texto, inteiro ou por módulos, para montar uma matéria sobre uso responsável de IA no contexto acadêmico.</p>
+<p>Este não é um livro sobre como usar um produto. É sobre <strong>engenharia de processo</strong>: como estruturar, verificar, registrar e auditar o uso de modelos de linguagem em um fluxo de trabalho experimental que precisa ser reprodutível e defensável perante revisão por pares. Por isso a abordagem é deliberadamente <strong>agnóstica a modelos</strong> — toda demonstração é executada em pelo menos duas plataformas e avaliada por critérios funcionais mensuráveis, nunca por declaração de superioridade de marca. Uma classificação entre plataformas tem validade na data em que foi medida; o instrumento de medida é o que permanece.</p>
+<p>A tese central é simples e tem consequências práticas em cada capítulo: <strong>um modelo de linguagem desloca o gargalo da redação para a verificação, e não reduz a quantidade de verificação necessária.</strong> Quem adota a ferramenta sem adotar o protocolo de verificação aumenta a taxa de produção de texto e, junto com ela, a taxa de produção de erro não detectado.</p>
+<div id="como-este-livro-está-organizado" class="section level2 unnumbered hasAnchor">
+<h2>Como este livro está organizado<a href="index.html#como-este-livro-est%C3%A1-organizado" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Cada módulo corresponde a um capítulo autossuficiente, com estrutura fixa: objetivos e pré-requisitos, seções conceituais com as equações e os protocolos relevantes, estudos de caso com dados concretos de bancada, e um checklist de verificação com os critérios objetivos de avaliação do módulo.</p>
+<p>Três tipos de bloco destacado aparecem ao longo do texto:</p>
+<div class="protocolo">
+<p>Passos executáveis de bancada ou de revisão sistemática. São os blocos que se levam para a bancada impressos.</p>
+</div>
+<div class="prompt">
+<p>Prompts completos e agnósticos a modelo, com contexto biológico, restrições, formato de saída e método de verificação.</p>
+</div>
+<div class="auditoria">
+<p>Casos reais de erro — alucinação, bajulação, falha estatística, viés de literatura — acompanhados do mecanismo da falha e do protocolo de correção.</p>
+</div>
+</div>
+<div id="reprodutibilidade-deste-livro" class="section level2 unnumbered hasAnchor">
+<h2>Reprodutibilidade deste livro<a href="index.html#reprodutibilidade-deste-livro" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Todo resultado numérico apresentado é calculado durante a compilação, a partir do código exibido no próprio texto. Não há valores transcritos manualmente de uma sessão anterior. Os blocos de código são executáveis e os conjuntos de dados usados nos estudos de caso estão declarados integralmente nos capítulos.</p>
+<pre><code>## Compilado em: 2026-12-25 21:19</code></pre>
+<pre><code>## Versão do R: R version 4.4.0 (2024-04-24)</code></pre>
+</div>
+<div id="verificação-de-referências" class="section level2 unnumbered hasAnchor">
+<h2>Verificação de referências<a href="index.html#verifica%C3%A7%C3%A3o-de-refer%C3%AAncias" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>O livro proíbe citar o que não foi aberto, e segue a própria regra. Cada entrada de <code>references.bib</code> foi verificada quanto à resolução do identificador e à correspondência entre o conteúdo citado e o texto da fonte. O leitor que encontrar uma divergência é o revisor que o método prevê: relatos de inconsistência são bem-vindos.</p>
+</div>
+<div id="declaração-de-uso-de-inteligência-artificial" class="section level2 unnumbered hasAnchor">
+<h2>Declaração de uso de inteligência artificial<a href="index.html#declara%C3%A7%C3%A3o-de-uso-de-intelig%C3%AAncia-artificial" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Um livro que exige declaração de uso de IA de quem o lê deve essa declaração a quem o lê. Esta é a do próprio livro e do material que o acompanha — capítulos, figuras, slides, roteiros, scripts de compilação e as ferramentas publicadas junto com ele. Está redigida no formato que o Apêndice <a href="https://go.hotmart.com/SEU-CODIGO" class="trancado-ref">A</a> descreve, com o vocabulário de fases e finalidades do art. 4º da Portaria CNPq nº 3.004/2026, e foi produzida com o mesmo gerador apresentado ali.</p>
+<div class="protocolo">
+<p><strong>Declaração de uso de ferramentas de inteligência artificial</strong></p>
+<blockquote>
+<p>Declaro o uso das seguintes ferramentas de inteligência artificial na elaboração deste livro e do material que o acompanha, nos termos do art. 4º da Portaria CNPq nº 3.004/2026 e do art. 32 da Portaria CAPES nº 494/2026:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Claude Opus 5 (Anthropic), acessado pela interface Claude Code</strong> — utilizado nas fases de <strong>concepção</strong>, <strong>redação</strong>, <strong>geração de códigos numéricos</strong> e <strong>revisão</strong>, com as finalidades de <strong>sumarização</strong>, <strong>estruturação de tabelas</strong>, <strong>análise de consistência</strong>, <strong>correção</strong>, <strong>geração ou correção de código</strong>, <strong>busca preliminar de referências</strong> e <strong>formatação</strong>.</li>
+</ol>
+<p>O uso não se limitou a apoio marginal: parte substancial do texto teve primeira versão redigida com esse auxílio, a partir de estrutura, fontes e decisões editoriais do autor, e foi integralmente reescrita, conferida e aprovada por ele.</p>
+<p>Nenhum conteúdo sujeito a sigilo, confidencialidade ou restrição de acesso foi inserido na ferramenta. Não houve inserção de dados pessoais, de manuscrito de terceiro não publicado nem de material submetido à avaliação do autor como parecerista.</p>
+<p>Todo o conteúdo produzido com esse auxílio foi integralmente revisado e validado por mim, incluindo a verificação individual da existência e da exatidão de cada referência citada. A responsabilidade pelo conteúdo é integral e indelegável.</p>
+<p>Não houve treinamento de modelo de inteligência artificial preditiva.</p>
+<p>Frederico Schmitt Kremer</p>
+</blockquote>
+</div>
+<p>A tabela abaixo abre a declaração por fase, porque uma declaração que diz apenas “usei IA na redação” não permite a ninguém avaliar o que foi verificado.</p>
+<table>
+<caption><span id="tab:tab-declaracao-index">Tabela 0.1: </span>Uso de IA na produção deste livro, por fase do art. 4º, II, da Portaria CNPq nº 3.004/2026.</caption>
+<colgroup>
+<col width="11%" />
+<col width="53%" />
+<col width="35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Fase</th>
+<th align="left">Como foi usada</th>
+<th align="left">O que não foi delegado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Concepção</td>
+<td align="left">Estruturação dos módulos, mapeamento de objetivos de aprendizagem e levantamento preliminar de literatura.</td>
+<td align="left">Escopo, sequência dos módulos e tese central do livro.</td>
+</tr>
+<tr class="even">
+<td align="left">Redação</td>
+<td align="left">Primeira versão de seções, exemplos de bancada, legendas e prompts, a partir de roteiro e fontes definidos pelo autor.</td>
+<td align="left">Leitura e aprovação de cada parágrafo publicado; decisão sobre o que entra e o que sai.</td>
+</tr>
+<tr class="odd">
+<td align="left">Geração de códigos numéricos</td>
+<td align="left">Código R das figuras e tabelas, scripts de compilação, verificação de bibliografia, extração de checklists e as ferramentas em JavaScript.</td>
+<td align="left">Execução de todo o código e conferência visual de cada figura no tamanho final de impressão.</td>
+</tr>
+<tr class="even">
+<td align="left">Revisão</td>
+<td align="left">Localização de inconsistências internas, conferência de referências cruzadas e uniformização de terminologia.</td>
+<td align="left">Decisão sobre cada correção e a verificação, uma a uma, das referências.</td>
+</tr>
+</tbody>
+</table>
+<p>Três coisas o modelo não fez, e é o leitor quem tem de poder checá-las. Nenhuma referência entrou na bibliografia por indicação do modelo sem que o identificador fosse resolvido e o texto da fonte, aberto — é o que a seção anterior descreve, e o que <code>scripts/verifica_bib.R</code> confere a cada compilação. Nenhum dado dos estudos de caso foi inventado em conversa: os conjuntos estão declarados nos capítulos e todo número impresso é recalculado durante a compilação, a partir do código exibido. Os checklists do Apêndice <a href="https://go.hotmart.com/SEU-CODIGO" class="trancado-ref">B</a> foram extraídos por script do texto publicado sob licença CC BY, não reconstruídos de memória pelo modelo — que é exatamente o erro que o Módulo <a href="https://go.hotmart.com/SEU-CODIGO" class="trancado-ref">5</a> descreve.</p>
+<p>O registro primário dessa colaboração não é esta página: é o histórico do repositório do livro, em que cada contribuição gerada com assistência está marcada no próprio commit. Uma declaração que o leitor não pode auditar vale pouco, e a forma auditável aqui é o <code>git log</code>.</p>
+<p>Esta declaração vale para esta edição. Cada edição posterior traz a sua, com as ferramentas e versões efetivamente usadas nela — inclusive as traduções, em que o uso de IA, se houver, será declarado na fase de tradução.</p>
+</div>
+<div id="aviso-de-escopo" class="section level2 unnumbered hasAnchor">
+<h2>Aviso de escopo<a href="index.html#aviso-de-escopo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>O material trata de desenho experimental, análise de dados e síntese de evidência. Não substitui aprovação de comitê de ética em pesquisa animal ou humana, não constitui orientação clínica e não dispensa as normas de biossegurança aplicáveis ao seu laboratório. O Módulo <a href="https://go.hotmart.com/SEU-CODIGO" class="trancado-ref">6</a> trata especificamente de biossegurança e governança de dados.</p>
+
+</div>
+</div>
+<!-- =====================================================================
+     Links comerciais e de redes, só na edição HTML.
+
+     TODOS OS ENDEREÇOS ABAIXO SÃO PLACEHOLDERS. Procure por "SEU-" neste
+     arquivo e troque os sete por endereços reais antes de publicar. Não há
+     nenhum outro lugar a mexer: este arquivo é a única fonte dos links.
+
+     Os glifos de marca vêm do Simple Icons (CC0 1.0, domínio público) e
+     entram sem alteração de forma, que é a condição das diretrizes de marca
+     das próprias plataformas para uso em link para a sua página lá. A
+     Hotmart não tem glifo no conjunto e recebeu um ícone genérico de
+     carrinho — desenhar a marca de memória sairia errado.
+
+     O bloco nasce com `hidden` e o script o move para dentro da barra
+     lateral. Se o script não rodar, ele simplesmente não aparece, em vez
+     de cair solto no fim da página.
+===================================================================== -->
+<div id="links-livro" class="links-livro" hidden>
+  <p class="links-titulo">Onde conseguir</p>
+  <a class="link-livro destaque" href="https://go.hotmart.com/SEU-CODIGO" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14.8l.03-.12.9-1.68h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49-1.75-.96-3.58 6.48H8.53L4.27 2H1v2h2l3.6 7.59-1.35 2.44c-.16.28-.25.61-.25.97 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.22-.1-.22-.2z"/></svg><span class="rotulo"><strong>Hotmart</strong><em>ebook em PDF e EPUB</em></span></a>
+  <a class="link-livro " href="https://www.amazon.com.br/dp/SEU-ASIN" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></svg><span class="rotulo"><strong>Amazon</strong><em>edição Kindle</em></span></a>
+  <a class="link-livro " href="https://www.udemy.com/course/SEU-CURSO/" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0L5.81 3.573v3.574l6.189-3.574 6.191 3.574V3.573zM5.81 10.148v8.144c0 1.85.589 3.243 1.741 4.234S10.177 24 11.973 24s3.269-.482 4.448-1.474c1.179-.991 1.768-2.439 1.768-4.314v-8.064h-3.242v7.85c0 2.036-1.509 3.055-2.948 3.055-1.428 0-2.947-.991-2.947-3.027v-7.878z"/></svg><span class="rotulo"><strong>Udemy</strong><em>curso em vídeo</em></span></a>
+  <a class="link-livro " href="https://github.com/SEU-USUARIO/curso-ai" target="_blank" rel="noopener noreferrer"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="rotulo"><strong>GitHub</strong><em>fontes, scripts e errata</em></span></a>
+  <p class="links-titulo">Acompanhe</p>
+  <div class="links-redes">
+    <a href="https://www.youtube.com/@SEU-CANAL/shorts" target="_blank" rel="noopener noreferrer" title="YouTube Shorts" aria-label="YouTube Shorts"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z"/></svg></a>
+    <a href="https://www.tiktok.com/@SEU-PERFIL" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a href="https://www.instagram.com/ia_para_pesquisa/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+  </div>
+</div>
+
+<script>
+/* "em breve" nos links que ainda são placeholder.
+ *
+ * Enquanto o endereço tiver "SEU-" — SEU-CODIGO, SEU-ASIN, SEU-PERFIL —, o
+ * destino não existe e clicar leva a uma página de erro. Em vez de manter
+ * uma lista de quais já estão no ar, o próprio endereço decide: trocado o
+ * placeholder pelo link real, o selo some sozinho e o link volta a ser
+ * clicável. Sem isso, alguém vai publicar o livro e esquecer de tirar o
+ * "em breve" de um dos sete.
+ */
+function marcaEmBreve(raiz) {
+  var links = raiz.querySelectorAll('a[href*="SEU-"]');
+  Array.prototype.forEach.call(links, function (a) {
+    a.classList.add("em-breve");
+    a.setAttribute("aria-disabled", "true");
+    a.removeAttribute("target");
+    var titulo = a.getAttribute("title") || a.getAttribute("aria-label") || "";
+    a.setAttribute("title", titulo ? titulo + " — em breve" : "em breve");
+    var onde = a.querySelector(".rotulo") || a.querySelector("span");
+    if (onde && onde.children.length) {
+      var selo = document.createElement("span");
+      selo.className = "selo-breve";
+      selo.textContent = "em breve";
+      onde.appendChild(selo);
+    }
+    a.addEventListener("click", function (e) { e.preventDefault(); });
+  });
+}
+
+(function () {
+  var bloco = document.getElementById("links-livro");
+  var sumario = document.querySelector(".book-summary ul.summary");
+  if (!bloco || !sumario) return;
+  var item = document.createElement("li");
+  item.className = "links-livro-item";
+  item.appendChild(bloco);
+  bloco.hidden = false;
+  sumario.appendChild(item);
+  marcaEmBreve(bloco);
+})();
+</script>
+<!-- Sumário completo, com os capítulos da Extended trancados
+     NA POSIÇÃO CERTA. Os capítulos liberados não são consecutivos (1, 2, 4, 8):
+     inserir os ausentes no lugar deles faz o buraco aparecer onde ele existe —
+     o leitor vê 3, 5, 6, 7 trancados entre os que leu, em vez de uma lista no
+     rodapé. Sumário completo é recomendação de marketing/02-hotmart.md: é o
+     argumento de venda mais forte que o livro tem. -->
+<style>
+.summary li.trancado > a { opacity: .6; font-style: italic; }
+.summary li.trancado > a::after { content: " \01F512"; font-style: normal;
+  font-size: .85em; }
+a.trancado-ref::after { content: " \01F512"; font-size: .8em; opacity: .6; }
+.em-breve { opacity: .55; cursor: not-allowed; text-decoration: none !important; }
+.em-breve::after { content: " (em breve)"; font-size: .85em; }
+.botao-extended { display: inline-block; padding: .7em 1.4em; margin: 1em 0;
+  border-radius: 6px; background: #1b6ac9; color: #fff !important;
+  text-decoration: none !important; font-weight: 600; }
+</style>
+<script>
+(function () {
+  var sumario = document.querySelector(".book-summary ul.summary");
+  if (!sumario) return;
+  var caps = [{n:"3",t:"Planejamento Experimental Assistido por IA"},{n:"5",t:"Hipóteses Biológicas e Resolução de Problemas"},{n:"6",t:"Vieses, Biossegurança e Governança de Dados"},{n:"7",t:"Revisão Crítica, Detecção de Alucinação e Revisão Adversarial com Humano no Circuito"},{n:"9",t:"Detecção de IA, Fraude e Inconsistência"},{n:"10",t:"Bioestatística Assistida por IA: o Modelo Escreve o Código, o Código Faz a Conta"},{n:"11",t:"Agentes de Código e Automação de Fluxos em Bioinformática"},{n:"12",t:"Redação Científica e Revisão de Manuscrito Assistidas por IA"},{n:"13",t:"Submissão de Projetos e Financiamento Assistidas por IA"},{n:"14",t:"Integração em Fluxo de Trabalho Real (Capstone)"}];
+
+  function itemTrancado(rotulo) {
+    var li = document.createElement("li");
+    li.className = "chapter trancado";
+    var a = document.createElement("a");
+    a.href = "https://go.hotmart.com/SEU-CODIGO";
+    a.title = "Disponível na edição Extended";
+    a.textContent = rotulo;
+    li.appendChild(a);
+    return li;
+  }
+
+  // Mapeia os capítulos que ESTÃO no sumário, pelo número no data-path.
+  function presentes() {
+    var out = [];
+    var lis = sumario.querySelectorAll("li.chapter[data-path]");
+    Array.prototype.forEach.call(lis, function (li) {
+      var m = /modulo-(\d+)\.html/.exec(li.getAttribute("data-path") || "");
+      if (m) out.push({ n: parseInt(m[1], 10), li: li });
+    });
+    return out;
+  }
+
+  caps.forEach(function (c) {
+    var li = itemTrancado(c.n + " " + c.t);
+    var depois = null;
+    presentes().forEach(function (p) {
+      if (depois === null && p.n > c.n) depois = p.li;
+    });
+    if (depois) {
+      sumario.insertBefore(li, depois);
+    } else {
+      // Nenhum capítulo com número maior: entra antes do primeiro pós-textual
+      // (Referências, Continue na edição Extended), e não no fim de tudo.
+      var pos = sumario.querySelector('li.chapter[data-path="referencias.html"]')
+             || sumario.querySelector('li.chapter[data-path="extended.html"]');
+      if (pos) { sumario.insertBefore(li, pos); } else { sumario.appendChild(li); }
+    }
+  });
+
+  // Os apêndices vêm DEPOIS do último capítulo e ANTES do pós-textual, que é
+  // onde eles ficam no livro. Com appendChild eles caíam no fim de tudo, atrás
+  // de Referências e do capítulo de saída.
+  var posTextual = sumario.querySelector('li.chapter[data-path="referencias.html"]')
+                || sumario.querySelector('li.chapter[data-path="extended.html"]');
+  // Enquanto o endereço da Extended for placeholder, os links no texto e no
+  // sumário levariam a uma página de erro. Mesma solução de
+  // ferramentas/links.js: o próprio endereço decide. Trocado o placeholder,
+  // o selo some sozinho.
+  if (/SEU-/.test("https://go.hotmart.com/SEU-CODIGO")) {
+    var mortos = document.querySelectorAll('a[href*="SEU-"]');
+    Array.prototype.forEach.call(mortos, function (a) {
+      a.classList.add("em-breve");
+      a.setAttribute("aria-disabled", "true");
+      a.setAttribute("title", "Edição Extended — em breve");
+      a.removeAttribute("target");
+      a.addEventListener("click", function (e) { e.preventDefault(); });
+    });
+  }
+
+  [["A", "Normativas: CAPES, CNPq, LGPD e editoras"],
+   ["B", "Checklists de todos os módulos"]].forEach(function (par) {
+    var li = itemTrancado("Apêndice " + par[0] + " " + par[1]);
+    if (posTextual) { sumario.insertBefore(li, posTextual); }
+    else { sumario.appendChild(li); }
+  });
+})();
+</script>
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+<a href="modulo-1.html" class="navigation navigation-next navigation-unique" aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": false,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+<script src="libs/extras/gitbook-extras.js"></script>
+</body>
+
+</html>

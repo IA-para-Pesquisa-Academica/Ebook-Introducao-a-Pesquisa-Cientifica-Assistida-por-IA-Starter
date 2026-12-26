@@ -1,0 +1,400 @@
+/* Introdução à Pesquisa Científica Assistida por IA
+   Estética do ebook — paleta de 06_diretrizes_do_ebook_bookdown.md §3
+   Alto contraste, segura para daltonismo, alinhada ao PDF (preamble.tex). */
+
+:root {
+  --primaria:    #0A0F18;  /* tinta profunda — títulos */
+  --secundaria:  #15365C;  /* teal — links, numeração, réguas */
+  --acento-claro:#E9EEF5;
+  --alerta:      #0A0F18;  /* terracota — auditoria crítica */
+  --alerta-bg:   #EEF1F5;
+  --protocolo:   #1E4A7A;  /* verde-sálvia — protocolo prático */
+  --protocolo-bg:#F3F6FA;
+  --prompt:      #2A3F57;  /* ardósia neutra — blocos de prompt */
+  --prompt-bg:   #F7F9FC;
+  --neutro-bg:   #FAFBFD;
+  --texto:       #0F1823;
+  --legenda:     #56606E;
+  --borda:       #D8DEE6;
+  --fantasma:    #B9C3CF;
+}
+
+body, .book .book-body .page-wrapper .page-inner section.normal {
+  color: var(--texto);
+  font-size: 1.05rem;
+  line-height: 1.68;
+  font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A troca serif/sem serifa do widget "Aa".
+   O gitbook implementa a opção alternando uma classe no elemento .book:
+   font-family-0 é a serifada, font-family-1 a sem serifa. A família
+   precisa, portanto, ser declarada DENTRO dessas classes. Declarada
+   direto em `section.normal`, como estava, ela vence por especificidade
+   e o botão não produz efeito nenhum — o leitor clica e nada muda.
+   A serifada não é a Georgia padrão do gitbook: é a mesma escolha
+   tipográfica do miolo impresso, com recuos para o que o sistema tiver. */
+.book.font-family-1,
+.book.font-family-1 .book-body .page-wrapper .page-inner section.normal {
+  font-family: "Inter", "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+}
+.book.font-family-0,
+.book.font-family-0 .book-body .page-wrapper .page-inner section.normal {
+  font-family: "Source Serif 4", "Source Serif Pro", Charter,
+               "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+/* Sem JavaScript, nenhuma das duas classes existe: a sem serifa é o padrão. */
+body {
+  font-family: "Inter", "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Medida de leitura. Acima de ~34 em por linha o olho perde o retorno,
+   e o gitbook por padrão deixa a coluna crescer com a janela. */
+.book .book-body .page-wrapper .page-inner section.normal {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+
+h1, h2, h3, h4 {
+  /* `inherit` para que os títulos acompanhem a escolha serif/sem serifa
+     do leitor, em vez de ficarem presos à sem serifa enquanto o corpo
+     troca — o que deixaria a página com duas tipografias discordantes. */
+  font-family: inherit;
+  color: var(--primaria);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+
+/* Abertura de capítulo: régua de acento acima do título, como no PDF. */
+h1 {
+  font-size: 2.3rem;
+  margin-top: 2.6rem;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--secundaria);
+}
+h2 {
+  font-size: 1.5rem;
+  margin-top: 2.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+h3 { font-size: 1.18rem; margin-top: 1.7rem; color: var(--secundaria); }
+
+/* O número da seção, que o bookdown emite dentro do título, fica em acento
+   para separar a numeração do texto do título sem recorrer a negrito. */
+h2 .header-section-number,
+h3 .header-section-number { color: var(--secundaria); font-weight: 600; }
+
+p { margin: 0 0 1.05em; }
+
+a, a:visited { color: var(--secundaria); text-decoration: none;
+               border-bottom: 1px solid rgba(21, 54, 92, 0.32); }
+a:hover { border-bottom-color: var(--secundaria); }
+h1 a, h2 a, h3 a { border-bottom: none; }
+
+/* ---------- Código e prompts ---------- */
+code, pre, kbd {
+  font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-size: 0.86em;
+}
+pre {
+  background: var(--neutro-bg);
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--fantasma);
+  border-radius: 6px;
+  padding: 0.95em 1.15em;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+code:not(pre code) {
+  background: var(--acento-claro);
+  border: none;
+  border-radius: 4px;
+  padding: 0.1em 0.36em;
+  color: #123252;
+}
+
+/* ---------- Callouts (div do Pandoc) ---------- */
+div.protocolo, div.prompt, div.auditoria {
+  border-radius: 8px;
+  padding: 1.05em 1.25em 1.1em;
+  margin: 1.8em 0;
+  border: 1px solid var(--borda);
+  border-top: 3px solid;
+}
+div.protocolo { background: var(--protocolo-bg); border-top-color: var(--protocolo); }
+div.prompt    { background: var(--prompt-bg);    border-top-color: var(--prompt); }
+div.auditoria { background: var(--alerta-bg);    border-top-color: var(--alerta); }
+
+div.protocolo::before, div.prompt::before, div.auditoria::before {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.6em;
+}
+div.protocolo::before { content: "Protocolo"; color: var(--protocolo); }
+div.prompt::before    { content: "Prompt";    color: var(--prompt); }
+div.auditoria::before { content: "Auditoria crítica"; color: var(--alerta); }
+
+div.protocolo > :last-child,
+div.prompt > :last-child,
+div.auditoria > :last-child { margin-bottom: 0; }
+
+div.prompt pre { background: #FFFFFF; border-left-color: var(--prompt); }
+
+/* ---------- Nota lateral ---------- */
+/* Digressão que o leitor pode pular sem perder o fio. Sem fundo e sem
+   régua de acento: ela não é um nível de alerta, é um desvio de rota. */
+div.nota {
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+  background: transparent;
+  padding: 0.9em 0 0.95em;
+  margin: 1.9em 0;
+  font-size: 0.96rem;
+}
+div.nota::before {
+  content: "Nota lateral";
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--legenda);
+  margin-bottom: 0.55em;
+}
+div.nota > :last-child { margin-bottom: 0; }
+
+/* ---------- Epígrafe de abertura de módulo ---------- */
+div.epigrafe {
+  margin: 0 0 2.4rem;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--borda);
+  color: var(--legenda);
+  font-style: italic;
+  font-size: 0.97rem;
+  max-width: 34rem;
+}
+div.epigrafe p { margin-bottom: 0.4em; }
+div.epigrafe p:last-child { font-style: normal; font-size: 0.88rem; margin-bottom: 0; }
+
+/* ---------- Tabelas ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+  margin: 1.6em 0;
+  font-variant-numeric: tabular-nums;
+}
+table thead th {
+  background: transparent;
+  color: var(--primaria);
+  font-weight: 650;
+  text-align: left;
+  padding: 0.45em 0.7em;
+  border-bottom: 2px solid var(--primaria);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+table td { border-bottom: 1px solid var(--borda); padding: 0.5em 0.7em;
+           vertical-align: top; }
+table tbody tr:last-child td { border-bottom: 2px solid var(--primaria); }
+table tbody tr:hover { background: var(--neutro-bg); }
+caption, .caption {
+  caption-side: bottom;
+  font-size: 0.85rem;
+  color: var(--legenda);
+  text-align: left;
+  padding-top: 0.7em;
+  line-height: 1.5;
+}
+
+/* ---------- Figuras ---------- */
+div.figure { margin: 2em 0; text-align: center; }
+div.figure img { max-width: 100%; height: auto; border-radius: 4px; }
+p.caption { font-size: 0.85rem; color: var(--legenda); text-align: left;
+            line-height: 1.5; }
+
+/* ---------- Sumário ---------- */
+.book .book-summary { background: var(--neutro-bg);
+                      border-right: 1px solid var(--borda); }
+.book .book-summary ul.summary li a { color: var(--texto); }
+.book .book-summary ul.summary li.active > a { color: var(--secundaria);
+                                               font-weight: 650; }
+
+blockquote {
+  border-left: 3px solid var(--secundaria);
+  color: var(--legenda);
+  padding-left: 1.1em;
+  margin-left: 0;
+  font-style: italic;
+}
+
+hr { border: none; border-top: 1px solid var(--borda); margin: 2.4rem 0; }
+
+/* ---------- Botões de compra e redes (só no HTML) ----------
+   O bloco é injetado por _links.html no fim de ul.summary. Os ícones são
+   glifos do Simple Icons (CC0), monocromáticos: a cor vem do currentColor,
+   de modo que eles seguem o estado do link em vez de carregar a cor da
+   marca — que no conjunto do sumário brigaria com a paleta do livro. */
+.book .book-summary ul.summary li.links-livro-item {
+  list-style: none;
+  margin: 1.6rem 0 2.2rem;
+  padding: 1.1rem 1rem 0;
+  border-top: 1px solid var(--borda);
+}
+.links-livro .links-titulo {
+  margin: 0 0 .55rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--legenda);
+}
+.links-livro .links-titulo + .links-titulo,
+.links-livro .link-livro + .links-titulo { margin-top: 1.3rem; }
+
+.book .book-summary ul.summary li.links-livro-item a.link-livro {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem .6rem;
+  margin-bottom: .35rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--texto);
+  text-decoration: none;
+  line-height: 1.25;
+}
+.book .book-summary ul.summary li.links-livro-item a.link-livro:hover {
+  border-color: var(--secundaria);
+  color: var(--secundaria);
+  background: var(--prompt-bg);
+}
+.book .book-summary ul.summary li.links-livro-item a.link-livro.destaque {
+  background: var(--secundaria);
+  border-color: var(--secundaria);
+  color: #fff;
+}
+.book .book-summary ul.summary li.links-livro-item a.link-livro.destaque:hover {
+  background: var(--primaria);
+  border-color: var(--primaria);
+  color: #fff;
+}
+/* O prefixo longo não é exagero: o tema gitbook traz
+   `.book .book-summary ul.summary li span { display: block }`, com
+   especificidade maior que `.links-livro .rotulo`. Sem igualar o prefixo, o
+   rótulo volta a ser bloco, o nome e a descrição colam numa linha só
+   ("GitHubfontes, scripts e errata") e o `display: flex` daqui é ignorado.
+   Os dois `display: block` nos filhos são o cinto de segurança: a quebra de
+   linha passa a não depender de o pai ser flex. */
+.book .book-summary ul.summary li.links-livro-item .link-livro .rotulo {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+}
+.book .book-summary ul.summary li.links-livro-item .link-livro .rotulo strong {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.book .book-summary ul.summary li.links-livro-item .link-livro .rotulo em {
+  display: block;
+  font-style: normal;
+  font-size: .7rem;
+  line-height: 1.3;
+  opacity: .78;
+}
+.book .book-summary ul.summary li.links-livro-item .icone {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: currentColor;
+}
+
+.links-livro .links-redes { display: flex; gap: .45rem; }
+.book .book-summary ul.summary li.links-livro-item .links-redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--legenda);
+}
+.book .book-summary ul.summary li.links-livro-item .links-redes a:hover {
+  border-color: var(--secundaria);
+  color: var(--secundaria);
+  background: var(--prompt-bg);
+}
+
+/* Capa na página inicial do HTML (emitida por index.Rmd).
+   O bloco precisa ficar DENTRO da seção do prefácio: conteúdo anterior ao
+   primeiro título de index.Rmd não chega ao index.html do gitbook. Para
+   que ela apareça acima do título, e não embaixo dele, a seção que a
+   contém vira coluna flex e a capa recebe ordem -1. O :has() limita a
+   regra à única seção que tem capa; onde ele não existir, a capa apenas
+   fica abaixo do título, que é degradação aceitável. */
+section.normal > div.section:has(> .capa-inicial) {
+  display: flex;
+  flex-direction: column;
+}
+section.normal > div.section > .capa-inicial { order: -1; }
+.capa-inicial { margin: 0 0 2.6rem; text-align: center; }
+.capa-inicial img {
+  width: min(56%, 320px);
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(10, 15, 24, .28);
+}
+
+/* selo "em breve": enquanto o endereço for placeholder, o link é inerte.
+   Quem insere o selo é o script de _links.html, a partir do próprio href. */
+.links-livro .selo-breve {
+  align-self: flex-start;
+  margin-top: .18rem;
+  padding: .02rem .36rem;
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: .75;
+}
+.book .book-summary ul.summary li.links-livro-item a.em-breve {
+  cursor: default;
+  opacity: .8;
+}
+.book .book-summary ul.summary li.links-livro-item a.em-breve:hover {
+  border-color: var(--borda);
+  color: var(--texto);
+  background: #fff;
+}
+.book .book-summary ul.summary li.links-livro-item a.link-livro.destaque.em-breve:hover {
+  background: var(--secundaria);
+  border-color: var(--secundaria);
+  color: #fff;
+}
+.book .book-summary ul.summary li.links-livro-item .links-redes a.em-breve {
+  position: relative;
+}
+.book .book-summary ul.summary li.links-livro-item .links-redes a.em-breve::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--legenda);
+}
